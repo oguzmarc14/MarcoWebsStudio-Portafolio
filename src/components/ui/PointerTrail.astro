@@ -15,13 +15,14 @@
     height: var(--size);
     border-radius: 50%;
     background: var(--color);
-    box-shadow: 0 0 8px var(--color);
-    animation: pointer-drift 850ms cubic-bezier(.16, 1, .3, 1) both;
+    box-shadow: 0 0 5px var(--color);
+    animation: pointer-drift 1900ms linear both;
   }
 
   @keyframes pointer-drift {
-    from { opacity: .98; transform: scale(1); }
-    to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.2); }
+    0% { opacity: .45; transform: scale(1); }
+    35% { opacity: .34; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.55); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -39,7 +40,7 @@
     reducedMotion.addEventListener('change', () => trail.replaceChildren());
     window.addEventListener('pointermove', (event) => {
       if (event.pointerType !== 'mouse' || reducedMotion.matches || event.buttons !== 0) return;
-      if (event.timeStamp - lastEmission < 24 || trail.childElementCount > 69) return;
+      if (event.timeStamp - lastEmission < 36 || trail.childElementCount >= 162) return;
       lastEmission = event.timeStamp;
 
       for (const color of colors) {
