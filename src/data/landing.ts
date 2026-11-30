@@ -29,22 +29,40 @@ export const serviceItems = [
 	'Optimización y escalabilidad',
 ];
 
-export const projectItems = [
+interface PortfolioProject {
+	title: string;
+	description: string;
+	image: string;
+	alt: string;
+	href: string;
+	status?: string;
+	photos: { image: string; alt: string }[];
+	badges: string[];
+}
+
+export const projectItems: PortfolioProject[] = [
 	{
 		title: 'NutriA',
 		description: 'NutriA reúne el expediente clínico, las mediciones, los planes alimenticios y las citas en un mismo espacio de trabajo. Desde el panel de pacientes, el equipo puede consultar los avisos pendientes, revisar el seguimiento y continuar la atención de cada persona.',
 		image: '/nutria.webp',
 		alt: 'Panel de pacientes de NutriA con datos anonimizados',
-		href: '',
-		status: 'En proceso',
+		href: 'https://nutri-a-six.vercel.app/',
+		photos: [
+			{ image: '/proyectos/nutria-acceso.webp', alt: 'Página pública de NutriA' },
+		],
 		badges: ['React', 'Node.js', 'MongoDB'],
 	},
 	{
 		title: 'Agencia de terrenos',
-		description: 'Portafolio inmobiliario para presentar terrenos y propiedades en venta. El visitante puede explorar el catálogo por tipo de propiedad, revisar imágenes y detalles, y contactar a la agencia para preguntar por un lote o coordinar una visita.',
-		image: '/Noe.webp',
-		alt: 'Proyecto de agencia de terrenos',
+		description: 'Portafolio inmobiliario para presentar terrenos y propiedades en venta. El visitante puede filtrar el catálogo por tipo de propiedad, ubicar los inmuebles en un mapa interactivo y solicitar una cita con la agencia por WhatsApp.',
+		image: '/proyectos/noe-inicio.webp',
+		alt: 'Portada del sitio inmobiliario de Noé Aguilera',
 		href: 'https://noeaguilera.com',
+		photos: [
+			{ image: '/proyectos/noe-catalogo.webp', alt: 'Catálogo inmobiliario con filtros por tipo de propiedad' },
+			{ image: '/proyectos/noe-mapa.webp', alt: 'Mapa interactivo de propiedades de Noé Aguilera' },
+			{ image: '/proyectos/noe-citas.webp', alt: 'Formulario de citas y mapa de la oficina inmobiliaria' },
+		],
 		badges: ['Inmobiliaria', 'Ventas', 'Responsive'],
 	},
 	{
@@ -53,6 +71,9 @@ export const projectItems = [
 		image: '/salondiegos.webp',
 		alt: 'Proyecto de salón de eventos',
 		href: 'https://salon-diegos.vercel.app/',
+		photos: [
+			{ image: '/proyectos/diego-sitio.webp', alt: 'Portada del Salón Diego’s con sus enlaces de reservas y paquetes' },
+		],
 		badges: ['Eventos', 'Reservas', 'Galería'],
 	},
 	{
@@ -61,6 +82,9 @@ export const projectItems = [
 		image: '/Alondra.webp',
 		alt: 'Proyecto de nutrióloga Alondra',
 		href: 'https://alondraaldananutricion.vercel.app/',
+		photos: [
+			{ image: '/proyectos/alondra-sitio.webp', alt: 'Portada de Alondra Aldana Nutrición' },
+		],
 		badges: ['Salud', 'Branding', 'Citas'],
 	},
 	{
@@ -69,6 +93,9 @@ export const projectItems = [
 		image: '/agrossuti.webp',
 		alt: 'Proyecto de catalogo de quesos',
 		href: 'https://agro-sutti-chi.vercel.app/',
+		photos: [
+			{ image: '/proyectos/agrosutti-sitio.webp', alt: 'Portada de AgroSutti y acceso a sus productos' },
+		],
 		badges: ['Comida', 'Quesos', 'Catalogo'],
 	},
 	{
@@ -77,7 +104,21 @@ export const projectItems = [
 		image: '/Gibs.webp',
 		alt: 'Proyecto de venta de baterías',
 		href: 'https://gibs1.vercel.app/',
+		photos: [
+			{ image: '/proyectos/gibs-sitio.webp', alt: 'Portada de GIBS y sus accesos para cotizar o ver baterías' },
+		],
 		badges: ['Catálogo', 'WhatsApp', 'Conversión'],
+	},
+	{
+		title: 'Mármoles y Granitos La Providencia',
+		description: 'Catálogo público de cubiertas, acabados y accesorios, organizado por tipo de producto para facilitar la consulta. El proyecto también incluye un panel interno para dar seguimiento a trabajos por etapa, coordinar al personal y consultar los indicadores del taller.',
+		image: '/proyectos/providencia-catalogo.webp',
+		alt: 'Catálogo público de Mármoles y Granitos La Providencia',
+		href: 'https://marmolesygranitoslaprovidencia.vercel.app/catalogo',
+		photos: [
+			{ image: '/proyectos/providencia-panel.webp', alt: 'Panel interno de La Providencia con los nombres de trabajos ocultos' },
+		],
+		badges: ['Catálogo', 'Panel de gestión'],
 	},
 ];
 

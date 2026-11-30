@@ -2,6 +2,10 @@
 import { projectItems } from '../../data/landing';
 
 const projects = [projectItems[1], projectItems[0], ...projectItems.slice(2)];
+const projectAddress = (href: string) => {
+  const url = new URL(href);
+  return url.host + (url.pathname === '/' ? '' : url.pathname);
+};
 ---
 <section id="proyectos" class="bg-white px-4 py-24 sm:px-6 lg:px-8" aria-labelledby="project-heading">
   <div class="mx-auto max-w-7xl" data-project-carousel>
@@ -13,8 +17,8 @@ const projects = [projectItems[1], projectItems[0], ...projectItems.slice(2)];
           <div class="project-address">
             <i class="fa-solid fa-terminal" aria-hidden="true"></i>
             {project.href
-              ? <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Abrir sitio de ${project.title}`}>{new URL(project.href).host}</a>
-              : <span>NutriA / vista previa</span>}
+              ? <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Abrir sitio de ${project.title}`}>{projectAddress(project.href)}</a>
+              : <span>Vista previa</span>}
           </div>
           <div class="project-copy">
             <h3>{project.title}</h3>
@@ -23,8 +27,19 @@ const projects = [projectItems[1], projectItems[0], ...projectItems.slice(2)];
               ? <a class="project-link" href={project.href} target="_blank" rel="noopener noreferrer">Ver proyecto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
               : <span class="project-status">{project.status}</span>}
           </div>
-          <div class="project-media">
-            <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
+          <div class="project-gallery" data-project-gallery role="group" aria-label={`Fotos de ${project.title}`}>
+            <div class="project-media" id={`project-photos-${index}`} aria-live="polite">
+              {[{ image: project.image, alt: project.alt }, ...project.photos].map((photo, photoIndex) => (
+                <img data-gallery-photo src={photo.image} alt={photo.alt} loading="lazy" decoding="async" hidden={photoIndex !== 0} />
+              ))}
+            </div>
+            {project.photos.length > 0 && (
+              <div class="gallery-controls" data-gallery-controls hidden>
+                <button type="button" data-photo-step="-1" aria-label="Foto anterior" aria-controls={`project-photos-${index}`}><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                <span data-photo-position aria-live="polite">Foto 1 de {project.photos.length + 1}</span>
+                <button type="button" data-photo-step="1" aria-label="Foto siguiente" aria-controls={`project-photos-${index}`}><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+              </div>
+            )}
           </div>
         </article>
       ))}
@@ -80,6 +95,19 @@ const projects = [projectItems[1], projectItems[0], ...projectItems.slice(2)];
   .project-link, .project-status { display: inline-flex; align-items: center; gap: .6rem; color: #0754d1; font-weight: 700; margin-top: 1.25rem; }
   .project-link:hover { text-decoration: underline; text-underline-offset: .25rem; }
   .project-status { color: #974202; }
+  .project-gallery { min-width: 0; }
+  .project-media img[hidden] { display: none; }
+  .gallery-controls:not([hidden]) {
+    display: flex; justify-content: center; align-items: center; gap: 1rem;
+    padding: 0 1rem 1rem; color: #495b75; font-weight: 700; font-size: .875rem;
+  }
+  .gallery-controls button {
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+    border: 1px solid #c6dafa; border-radius: .55rem; background: #fff;
+    color: #0754d1; cursor: pointer;
+  }
+  .gallery-controls button:hover { background: #e9f2ff; }
+  .gallery-controls button:focus-visible { outline: 2px solid #0754d1; outline-offset: 3px; }
   .project-media { display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; padding: clamp(.8rem, 2vw, 1.6rem); }
   .project-media img { width: 100%; height: 100%; min-height: 0; object-fit: contain; transition: transform .32s ease-out; }
   .project-slide:hover .project-media img, .project-slide:focus-within .project-media img { transform: scale(1.025); }
@@ -87,7 +115,7 @@ const projects = [projectItems[1], projectItems[0], ...projectItems.slice(2)];
   .project-position { color: #495b75; font-weight: 700; font-variant-numeric: tabular-nums; }
   .rotation-toggle { min-height: 2.75rem; border: 1px solid #c6dafa; border-radius: .55rem; color: #0754d1; background: #f6faff; padding: .45rem .8rem; font-weight: 700; cursor: pointer; }
   .rotation-toggle:hover { background: #e9f2ff; }
-  .project-picker { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .65rem; }
+  .project-picker { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .65rem; }
   .project-thumb {
     display: grid; align-content: start; gap: .45rem; text-align: left;
     padding: .55rem; color: #071a3d; font-size: .85rem; font-weight: 700;
@@ -154,6 +182,25 @@ const projects = [projectItems[1], projectItems[0], ...projectItems.slice(2)];
       rotating = value;
       toggle!.textContent = rotating ? 'Pausar rotación' : 'Reanudar rotación';
       schedule();
+    }
+
+    for (const gallery of stage.querySelectorAll<HTMLElement>('[data-project-gallery]')) {
+      const photos = [...gallery.querySelectorAll<HTMLImageElement>('[data-gallery-photo]')];
+      const galleryControls = gallery.querySelector<HTMLElement>('[data-gallery-controls]');
+      const photoPosition = galleryControls?.querySelector('[data-photo-position]');
+      if (!galleryControls || !photoPosition || photos.length < 2) continue;
+
+      let photoIndex = 0;
+      galleryControls.hidden = false;
+      galleryControls.addEventListener('click', (event) => {
+        const button = (event.target as Element).closest<HTMLButtonElement>('[data-photo-step]');
+        if (!button) return;
+        setRotation(false);
+        photos[photoIndex].hidden = true;
+        photoIndex = (photoIndex + Number(button.dataset.photoStep) + photos.length) % photos.length;
+        photos[photoIndex].hidden = false;
+        photoPosition.textContent = `Foto ${photoIndex + 1} de ${photos.length}`;
+      });
     }
 
     controls.hidden = false;
