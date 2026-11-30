@@ -79,6 +79,8 @@ const projectAddress = (href: string) => {
     scrollbar-color: #9cbcec #eef5ff;
     scrollbar-width: thin;
   }
+  [data-project-stage][data-flow] { scroll-snap-type: none; }
+  .project-loop-copy[hidden] { display: none; }
   [data-project-stage]:focus-visible { outline: 2px solid #0754d1; outline-offset: 4px; border-radius: .75rem; }
   .project-navigation { display: flex; align-items: center; gap: .6rem; }
   .rotation-toggle:disabled { opacity: .45; cursor: default; }
@@ -162,23 +164,63 @@ const projectAddress = (href: string) => {
 
   if (stage && controls && toggle && position && previousButton && nextButton && announcement && slides.length > 1) {
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const hover = matchMedia('(hover: hover)');
     let active = 0;
     let rotating = !reducedMotion.matches;
     let inView = !('IntersectionObserver' in window);
-    let timer: number | undefined;
-    let settleTimer: number | undefined;
+    let frame = 0;
+    let lastTime = 0;
+    let travel = 0;
+    let loopWidth = 0;
+    let copies: HTMLElement[] = [];
+
+    function measureLoop() {
+      loopWidth = copies[0] ? offset(copies[0]) : 0;
+    }
+
+    function prepareLoop() {
+      copies.forEach(copy => copy.remove());
+      copies = slides.slice(0, 2).map(slide => {
+        const copy = slide.cloneNode(true) as HTMLElement;
+        copy.classList.add('project-loop-copy');
+        copy.removeAttribute('data-project-slide');
+        copy.setAttribute('aria-hidden', 'true');
+        copy.inert = true;
+        copy.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+        stage!.append(copy);
+        return copy;
+      });
+      stage!.setAttribute('data-flow', '');
+      measureLoop();
+    }
+
+    function advance(time: number) {
+      if (lastTime && loopWidth > 0) {
+        const elapsed = Math.min(time - lastTime, 50);
+        travel = (travel + elapsed * Math.max(55, stage!.clientWidth / 7) / 1000) % loopWidth;
+        stage!.scrollLeft = travel;
+      }
+      lastTime = time;
+      frame = requestAnimationFrame(advance);
+    }
 
     function schedule() {
-      window.clearTimeout(timer);
-      if (!rotating || !inView || document.hidden || (hover.matches && stage!.matches(':hover')) || stage!.matches(':focus-within')) return;
-      timer = window.setTimeout(() => {
-        if (active === slides.length - 1) {
-          setRotation(false);
-          return;
-        }
-        scrollToProject(active + 1);
-      }, 5000);
+      cancelAnimationFrame(frame);
+      lastTime = 0;
+      if (!rotating || !inView || document.hidden || stage!.matches(':focus-within')) return;
+      travel = stage!.scrollLeft;
+      frame = requestAnimationFrame(advance);
+    }
+
+    function enableManualScroll() {
+      setRotation(false);
+      if (!stage!.hasAttribute('data-flow')) return;
+      measureLoop();
+      if (loopWidth && stage!.scrollLeft > offset(slides[slides.length - 1])) {
+        const index = stage!.scrollLeft - offset(slides[slides.length - 1]) > (loopWidth - offset(slides[slides.length - 1])) / 2 ? 0 : slides.length - 1;
+        scrollToProject(index, true);
+      }
+      copies.forEach(copy => { copy.hidden = true; });
+      stage!.removeAttribute('data-flow');
     }
 
     function offset(slide: HTMLElement) {
@@ -193,8 +235,9 @@ const projectAddress = (href: string) => {
 
     function syncProject() {
       const left = stage!.scrollLeft;
-      const index = slides.reduce((closest, slide, i) =>
-        Math.abs(offset(slide) - left) < Math.abs(offset(slides[closest]) - left) ? i : closest, 0);
+      const candidates = stage!.hasAttribute('data-flow') ? [...slides, ...copies] : slides;
+      const index = candidates.reduce((closest, slide, i) =>
+        Math.abs(offset(slide) - left) < Math.abs(offset(candidates[closest]) - left) ? i : closest, 0) % slides.length;
       thumbs[active].setAttribute('aria-pressed', 'false');
       const changed = active !== index;
       active = index;
@@ -206,6 +249,7 @@ const projectAddress = (href: string) => {
     }
 
     function setRotation(value: boolean) {
+      if (value && !stage!.hasAttribute('data-flow')) prepareLoop();
       rotating = value;
       toggle!.textContent = rotating ? 'Pausar rotación' : 'Reanudar rotación';
       schedule();
@@ -223,7 +267,7 @@ const projectAddress = (href: string) => {
       galleryControls.addEventListener('click', (event) => {
         const button = (event.target as Element).closest<HTMLButtonElement>('[data-photo-step]');
         if (!button) return;
-        setRotation(false);
+        enableManualScroll();
         photos[photoIndex].hidden = true;
         photoIndex = (photoIndex + Number(button.dataset.photoStep) + photos.length) % photos.length;
         photos[photoIndex].hidden = false;
@@ -237,7 +281,7 @@ const projectAddress = (href: string) => {
     }
 
     function selectProject(index: number) {
-      setRotation(false);
+      enableManualScroll();
       scrollToProject(index);
     }
 
@@ -245,29 +289,27 @@ const projectAddress = (href: string) => {
     thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => selectProject(index)));
     previousButton.addEventListener('click', () => selectProject(active - 1));
     nextButton.addEventListener('click', () => selectProject(active + 1));
-    toggle.addEventListener('click', () => {
-      if (!rotating && active === slides.length - 1) scrollToProject(0, true);
-      setRotation(!rotating);
-    });
+    toggle.addEventListener('click', () => setRotation(!rotating));
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) setRotation(false);
     });
-    stage.addEventListener('scroll', () => {
-      syncProject();
-      window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(schedule, 150);
-    }, { passive: true });
+    stage.addEventListener('scroll', syncProject, { passive: true });
+    window.addEventListener('resize', measureLoop);
     stage.addEventListener('keydown', (event) => {
       if (event.target !== stage || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
       event.preventDefault();
       selectProject(active + (event.key === 'ArrowRight' ? 1 : -1));
     });
-    stage.addEventListener('pointerdown', () => setRotation(false), { passive: true });
-    stage.addEventListener('wheel', (event) => {
-      if (event.deltaX || event.shiftKey) setRotation(false);
+    stage.addEventListener('pointerdown', event => {
+      if (event.target instanceof Element && event.target.closest('a, button')) {
+        setRotation(false);
+      } else {
+        enableManualScroll();
+      }
     }, { passive: true });
-    stage.addEventListener('pointerenter', schedule);
-    stage.addEventListener('pointerleave', schedule);
+    stage.addEventListener('wheel', (event) => {
+      if (event.deltaX || event.shiftKey) enableManualScroll();
+    }, { passive: true });
     stage.addEventListener('focusin', () => setRotation(false));
     document.addEventListener('visibilitychange', schedule);
     if ('IntersectionObserver' in window) {
