@@ -32,16 +32,16 @@ export const serviceItems = [
 export const projectItems = [
 	{
 		title: 'NutriA',
-		description: 'Sistema de gestión nutricional para administrar pacientes, planes alimenticios, mediciones y seguimiento de progreso.',
+		description: 'NutriA reúne el expediente clínico, las mediciones, los planes alimenticios y las citas en un mismo espacio de trabajo. Desde el panel de pacientes, el equipo puede consultar los avisos pendientes, revisar el seguimiento y continuar la atención de cada persona.',
 		image: '/nutria.webp',
-		alt: 'Proyecto NutriA, sistema de gestión nutricional',
+		alt: 'Panel de pacientes de NutriA con datos anonimizados',
 		href: '',
 		status: 'En proceso',
 		badges: ['React', 'Node.js', 'MongoDB'],
 	},
 	{
 		title: 'Agencia de terrenos',
-		description: 'Un sitio enfocado en venta de propiedades, lotes y oportunidades de venta.',
+		description: 'Portafolio inmobiliario para presentar terrenos y propiedades en venta. El visitante puede explorar el catálogo por tipo de propiedad, revisar imágenes y detalles, y contactar a la agencia para preguntar por un lote o coordinar una visita.',
 		image: '/Noe.webp',
 		alt: 'Proyecto de agencia de terrenos',
 		href: 'https://noeaguilera.com',
@@ -49,7 +49,7 @@ export const projectItems = [
 	},
 	{
 		title: 'Salón Diego´s',
-		description: 'Salón de eventos con galería de fotos, información clara y botones de contacto directo para reservas.',
+		description: 'Sitio para un salón de eventos que muestra el espacio en una galería y reúne en un solo lugar la información para planear una celebración. Los accesos de contacto permiten consultar disponibilidad y solicitar una cotización para una fecha.',
 		image: '/salondiegos.webp',
 		alt: 'Proyecto de salón de eventos',
 		href: 'https://salon-diegos.vercel.app/',
@@ -57,7 +57,7 @@ export const projectItems = [
 	},
 	{
 		title: 'Nutrióloga Alondra',
-		description: 'Marca personal limpia y profesional para agendar consultas y transmitir confianza.',
+		description: 'Sitio profesional para la nutrióloga Alondra Aldana. Presenta su consulta y su enfoque de atención en Encarnación de Díaz, Jalisco, con una vía directa para que las personas puedan solicitar una cita desde el celular.',
 		image: '/Alondra.webp',
 		alt: 'Proyecto de nutrióloga Alondra',
 		href: 'https://alondraaldananutricion.vercel.app/',
@@ -65,7 +65,7 @@ export const projectItems = [
 	},
 	{
 		title: 'AgroSutti Queso',
-		description: 'Catálogo de productos con información clara, botones de contacto y diseño moderno para una marca de alimentos.',
+		description: 'Catálogo digital para AgroSutti, una marca de quesos. Las fotografías y las fichas de producto ayudan a conocer su oferta, y los enlaces de contacto facilitan preguntar por presentaciones, disponibilidad o pedidos.',
 		image: '/agrossuti.webp',
 		alt: 'Proyecto de catalogo de quesos',
 		href: 'https://agro-sutti-chi.vercel.app/',
@@ -73,7 +73,7 @@ export const projectItems = [
 	},
 	{
 		title: 'Venta de baterías',
-		description: 'Catálogo claro para mostrar productos, resolver dudas y llevar al cliente directo a WhatsApp.',
+		description: 'Catálogo web de baterías industriales para que los clientes puedan explorar la oferta antes de comprar. La navegación organiza los productos y el acceso a WhatsApp permite consultar qué batería se ajusta a sus necesidades.',
 		image: '/Gibs.webp',
 		alt: 'Proyecto de venta de baterías',
 		href: 'https://gibs1.vercel.app/',
