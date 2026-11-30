@@ -11,7 +11,7 @@ const projectAddress = (href: string) => {
   <div class="project-container" data-project-carousel>
     <h2 id="project-heading" class="text-center text-3xl font-bold text-[#071a3d] sm:text-5xl">Proyectos <span class="text-gradient-blue">seleccionados</span></h2>
 
-    <div class="mt-10" id="avancia-projects" data-project-stage tabindex="0" role="region" aria-label="Carrusel horizontal de proyectos">
+    <div class="mt-10" id="avancia-projects" data-project-stage role="region" aria-label="Proyecto seleccionado">
       {projects.map((project, index) => (
         <article class="project-slide" data-project-slide>
           <div class="project-address">
@@ -54,15 +54,22 @@ const projectAddress = (href: string) => {
           <span class="project-position" data-project-position>1 / {projects.length}</span>
           <button type="button" class="rotation-toggle" data-project-next aria-label="Proyecto siguiente" aria-controls="avancia-projects">→</button>
         </div>
-        <button type="button" class="rotation-toggle" data-project-toggle aria-controls="avancia-projects">Pausar rotación</button>
+        <button type="button" class="rotation-toggle" data-marquee-toggle aria-controls="avancia-project-picker">Pausar miniaturas</button>
       </div>
-      <div class="project-picker" role="group" aria-label="Elegir proyecto">
-        {projects.map((project, index) => (
-          <button type="button" class="project-thumb" data-project-thumb aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="avancia-projects">
-            <img src={project.image} alt="" loading="lazy" decoding="async" />
-            <span>{project.title}</span>
-          </button>
-        ))}
+      <div class="project-picker marquee" id="avancia-project-picker" role="group" aria-label="Elegir proyecto">
+        <div class="marquee-track">
+          {[false, true].map(copy => (
+            <div class="marquee-group" aria-hidden={copy ? 'true' : undefined} data-marquee-copy={copy ? '' : undefined}>
+              {projects.map((project, index) => (
+                <button type="button" class="project-thumb" data-project-thumb={index}
+                  tabindex={copy ? -1 : undefined} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="avancia-projects">
+                  <img src={project.image} alt="" loading="lazy" decoding="async" />
+                  <span>{project.title}</span>
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </div>
@@ -71,24 +78,10 @@ const projectAddress = (href: string) => {
 <style>
   .project-section { container-type: inline-size; }
   .project-container { width: min(calc(100% - 2 * clamp(1rem, 3vw, 2rem)), 80rem); margin-inline: auto; }
-  [data-project-stage] {
-    width: calc((100cqw + 100%) / 2);
-    display: flex;
-    gap: 1rem;
-    padding: .2rem clamp(2rem, 6%, 5.25rem) .7rem 0;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-color: #9cbcec #eef5ff;
-    scrollbar-width: thin;
-  }
-  [data-project-stage][data-flow] { scroll-snap-type: none; }
-  .project-loop-copy[hidden] { display: none; }
-  [data-project-stage]:focus-visible { outline: 2px solid #0754d1; outline-offset: 4px; border-radius: .75rem; }
+  .project-slide[hidden] { display: none; }
   .project-navigation { display: flex; align-items: center; gap: .6rem; }
   .rotation-toggle:disabled { opacity: .45; cursor: default; }
   .project-slide {
-    flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always;
     display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: center; grid-template-rows: auto 1fr;
     overflow: hidden; border: 1px solid #d8e6f9; border-radius: 1.2rem;
     background: #f6faff; min-height: 24rem;
@@ -130,10 +123,11 @@ const projectAddress = (href: string) => {
   .project-position { color: #495b75; font-weight: 700; font-variant-numeric: tabular-nums; }
   .rotation-toggle { min-height: 2.75rem; border: 1px solid #c6dafa; border-radius: .55rem; color: #0754d1; background: #f6faff; padding: .45rem .8rem; font-weight: 700; cursor: pointer; }
   .rotation-toggle:hover { background: #e9f2ff; }
-  .project-picker { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .65rem; }
+  .project-picker { width: 100cqw; margin-inline-start: calc((100% - 100cqw) / 2); --marquee-duration: 45s; }
+
   .project-thumb {
     display: grid; align-content: start; gap: .45rem; text-align: left;
-    padding: .55rem; color: #071a3d; font-size: .85rem; font-weight: 700;
+    flex: 0 0 clamp(13rem, 21vw, 18rem); width: clamp(13rem, 21vw, 18rem); padding: .7rem; color: #071a3d; font-size: .85rem; font-weight: 700;
     border: 1px solid #d8e6f9; border-radius: .75rem; background: #f6faff;
     cursor: pointer; transition: border-color .2s, background .2s;
   }
@@ -142,10 +136,6 @@ const projectAddress = (href: string) => {
   .project-thumb:focus-visible, .rotation-toggle:focus-visible, .project-link:focus-visible { outline: 2px solid #0754d1; outline-offset: 3px; }
   @media (max-width: 767px) {
     .project-slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; min-height: 0; }
-    .project-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (max-width: 420px) {
-    .project-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {
     .project-media img, .project-thumb { transition: none; }
@@ -155,110 +145,27 @@ const projectAddress = (href: string) => {
 
 <script>
   const root = document.querySelector('[data-project-carousel]');
-  const stage = root?.querySelector<HTMLElement>('[data-project-stage]');
+  const stage = root?.querySelector('[data-project-stage]');
   const controls = root?.querySelector<HTMLElement>('[data-project-controls]');
-  const toggle = controls?.querySelector<HTMLButtonElement>('[data-project-toggle]');
+  const picker = controls?.querySelector<HTMLElement>('.project-picker');
   const position = controls?.querySelector('[data-project-position]');
-  const previousButton = controls?.querySelector<HTMLButtonElement>('[data-project-prev]');
-  const nextButton = controls?.querySelector<HTMLButtonElement>('[data-project-next]');
+  const previous = controls?.querySelector<HTMLButtonElement>('[data-project-prev]');
+  const next = controls?.querySelector<HTMLButtonElement>('[data-project-next]');
   const announcement = root?.querySelector('[data-project-announcement]');
   const slides = [...(stage?.querySelectorAll<HTMLElement>('[data-project-slide]') ?? [])];
-  const thumbs = [...(controls?.querySelectorAll<HTMLButtonElement>('[data-project-thumb]') ?? [])];
+  const thumbs = [...(picker?.querySelectorAll<HTMLButtonElement>('[data-project-thumb]') ?? [])];
 
-  if (stage && controls && toggle && position && previousButton && nextButton && announcement && slides.length > 1) {
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (stage && controls && picker && position && previous && next && announcement && slides.length > 1) {
     let active = 0;
-    let rotating = !reducedMotion.matches;
-    let inView = !('IntersectionObserver' in window);
-    let advanceTimer: number | undefined;
-    let settleTimer: number | undefined;
-    let loopWidth = 0;
-    let copies: HTMLElement[] = [];
-
-    function measureLoop() {
-      loopWidth = copies[0] ? offset(copies[0]) : 0;
-    }
-
-    function prepareLoop() {
-      copies.forEach(copy => copy.remove());
-      copies = slides.slice(0, 2).map(slide => {
-        const copy = slide.cloneNode(true) as HTMLElement;
-        copy.classList.add('project-loop-copy');
-        copy.removeAttribute('data-project-slide');
-        copy.setAttribute('aria-hidden', 'true');
-        copy.inert = true;
-        copy.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
-        stage!.append(copy);
-        return copy;
-      });
-      stage!.setAttribute('data-flow', '');
-      measureLoop();
-    }
-
-    function schedule() {
-      window.clearTimeout(advanceTimer);
-      if (!rotating || !inView || document.hidden || stage!.matches(':focus-within')) return;
-      advanceTimer = window.setTimeout(() => {
-        const lastOffset = offset(slides[slides.length - 1]);
-        if (active === slides.length - 1 && loopWidth > lastOffset) {
-          stage!.scrollTo({ left: loopWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-        } else {
-          scrollToProject(active + 1);
-        }
-      }, 8000);
-    }
-
-    function settle() {
-      if (rotating && loopWidth > 0 && Math.abs(stage!.scrollLeft - loopWidth) < 2) {
-        scrollToProject(0, true);
-      }
-      syncProject();
-      schedule();
-    }
-
-    function enableManualScroll() {
-      setRotation(false);
-      if (!stage!.hasAttribute('data-flow')) return;
-      measureLoop();
-      if (loopWidth && stage!.scrollLeft > offset(slides[slides.length - 1])) {
-        const index = stage!.scrollLeft - offset(slides[slides.length - 1]) > (loopWidth - offset(slides[slides.length - 1])) / 2 ? 0 : slides.length - 1;
-        scrollToProject(index, true);
-      }
-      copies.forEach(copy => { copy.hidden = true; });
-      stage!.removeAttribute('data-flow');
-    }
-
-    function offset(slide: HTMLElement) {
-      return slide.getBoundingClientRect().left - stage!.getBoundingClientRect().left + stage!.scrollLeft;
-    }
-
-    function scrollToProject(index: number, instant = false) {
-      const slide = slides[index];
-      if (!slide) return;
-      stage!.scrollTo({ left: offset(slide), behavior: instant || reducedMotion.matches ? 'instant' : 'smooth' });
-    }
-
-    function syncProject() {
-      const left = stage!.scrollLeft;
-      const candidates = stage!.hasAttribute('data-flow') ? [...slides, ...copies] : slides;
-      const index = candidates.reduce((closest, slide, i) =>
-        Math.abs(offset(slide) - left) < Math.abs(offset(candidates[closest]) - left) ? i : closest, 0) % slides.length;
-      thumbs[active].setAttribute('aria-pressed', 'false');
-      const changed = active !== index;
+    function showProject(index: number, announce = true) {
+      if (!slides[index]) return;
       active = index;
-      thumbs[active].setAttribute('aria-pressed', 'true');
-      position!.textContent = `${active + 1} / ${slides.length}`;
-      previousButton!.disabled = active === 0;
-      nextButton!.disabled = active === slides.length - 1;
-      if (changed && !rotating) announcement!.textContent = `Proyecto ${active + 1} de ${slides.length}: ${slides[active].querySelector('h3')?.textContent}`;
-    }
-
-    function setRotation(value: boolean) {
-      if (value && !stage!.hasAttribute('data-flow')) prepareLoop();
-      if (!value && rotating) stage!.scrollTo({ left: stage!.scrollLeft, behavior: 'instant' });
-      rotating = value;
-      toggle!.textContent = rotating ? 'Pausar rotación' : 'Reanudar rotación';
-      schedule();
+      slides.forEach((slide, i) => { slide.hidden = i !== index; });
+      thumbs.forEach(thumb => thumb.setAttribute('aria-pressed', String(Number(thumb.dataset.projectThumb) === index)));
+      position!.textContent = `${index + 1} / ${slides.length}`;
+      previous!.disabled = index === 0;
+      next!.disabled = index === slides.length - 1;
+      if (announce) announcement!.textContent = slides[index].querySelector('h3')?.textContent ?? '';
     }
 
     for (const gallery of stage.querySelectorAll<HTMLElement>('[data-project-gallery]')) {
@@ -273,7 +180,6 @@ const projectAddress = (href: string) => {
       galleryControls.addEventListener('click', (event) => {
         const button = (event.target as Element).closest<HTMLButtonElement>('[data-photo-step]');
         if (!button) return;
-        enableManualScroll();
         photos[photoIndex].hidden = true;
         photoIndex = (photoIndex + Number(button.dataset.photoStep) + photos.length) % photos.length;
         photos[photoIndex].hidden = false;
@@ -286,49 +192,10 @@ const projectAddress = (href: string) => {
       });
     }
 
-    function selectProject(index: number) {
-      enableManualScroll();
-      scrollToProject(index);
-    }
-
+    showProject(0, false);
     controls.hidden = false;
-    thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => selectProject(index)));
-    previousButton.addEventListener('click', () => selectProject(active - 1));
-    nextButton.addEventListener('click', () => selectProject(active + 1));
-    toggle.addEventListener('click', () => setRotation(!rotating));
-    reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) setRotation(false);
-    });
-    stage.addEventListener('scroll', () => {
-      syncProject();
-      window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(settle, 140);
-    }, { passive: true });
-    window.addEventListener('resize', measureLoop);
-    stage.addEventListener('keydown', (event) => {
-      if (event.target !== stage || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-      event.preventDefault();
-      selectProject(active + (event.key === 'ArrowRight' ? 1 : -1));
-    });
-    stage.addEventListener('pointerdown', event => {
-      if (event.target instanceof Element && event.target.closest('a, button')) {
-        setRotation(false);
-      } else {
-        enableManualScroll();
-      }
-    }, { passive: true });
-    stage.addEventListener('wheel', (event) => {
-      if (event.deltaX || event.shiftKey) enableManualScroll();
-    }, { passive: true });
-    stage.addEventListener('focusin', () => setRotation(false));
-    document.addEventListener('visibilitychange', schedule);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        inView = entry.isIntersecting;
-        schedule();
-      }, { threshold: .25 }).observe(stage);
-    }
-    syncProject();
-    setRotation(rotating);
+    thumbs.forEach(thumb => thumb.addEventListener('click', () => showProject(Number(thumb.dataset.projectThumb))));
+    previous.addEventListener('click', () => showProject(active - 1));
+    next.addEventListener('click', () => showProject(active + 1));
   }
 </script>

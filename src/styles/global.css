@@ -18,3 +18,24 @@
 .hero-handnote{position:absolute;right:-1%;top:58%;transform:rotate(-8deg);font-size:29px;line-height:1.05;font-weight:500;font-style:italic;color:rgba(80,156,238,.58);font-family:cursive}
 .hero-note-arrow{position:absolute;right:9%;top:52%;width:82px;color:rgba(80,156,238,.46)}
 @media(min-width:1200px){.hero-a-wrap{left:2%;width:455px;height:520px}.hero-handnote{right:-2%}}
+
+.marquee { overflow: hidden; --marquee-gap: .85rem; }
+.marquee-track { display: flex; width: max-content; }
+.marquee-group {
+  display: flex; flex: none; min-width: 100vw; justify-content: space-between; gap: var(--marquee-gap);
+  margin: 0; padding: .35rem var(--marquee-gap) .45rem 0; list-style: none;
+}
+.marquee-track { animation: avancia-marquee var(--marquee-duration, 45s) linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track, .marquee[data-paused] .marquee-track { animation-play-state: paused; }
+.marquee[data-manual] { overflow-x: auto; }
+.marquee[data-manual] .marquee-track { animation: none; }
+.marquee[data-manual] .marquee-group { min-width: 0; }
+.marquee[data-manual] [data-marquee-copy] { display: none; }
+@keyframes avancia-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+  .marquee-group { min-width: 0; }
+  .marquee [data-marquee-copy] { display: none; }
+  [data-marquee-toggle] { display: none; }
+}
