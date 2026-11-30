@@ -112,11 +112,16 @@ export const projectItems: PortfolioProject[] = [
 	{
 		title: 'Mármoles y Granitos La Providencia',
 		description: 'Catálogo público de cubiertas, acabados y accesorios, organizado por tipo de producto para facilitar la consulta. El proyecto también incluye un panel interno para dar seguimiento a trabajos por etapa, coordinar al personal y consultar los indicadores del taller.',
-		image: '/proyectos/providencia-catalogo.webp',
-		alt: 'Catálogo público de Mármoles y Granitos La Providencia',
+		image: '/proyectos/providencia-portada.webp',
+		alt: 'Portada pública de Mármoles y Granitos La Providencia',
 		href: 'https://marmolesygranitoslaprovidencia.vercel.app/catalogo',
 		photos: [
+			{ image: '/proyectos/providencia-catalogo.webp', alt: 'Catálogo público de cubiertas y acabados' },
 			{ image: '/proyectos/providencia-panel.webp', alt: 'Panel interno de La Providencia con los nombres de trabajos ocultos' },
+			{ image: '/proyectos/providencia-clientes.webp', alt: 'Directorio de clientes con nombres y datos de contacto ocultos' },
+			{ image: '/proyectos/providencia-trabajadores.webp', alt: 'Directorio de trabajadores con nombres y teléfonos ocultos' },
+			{ image: '/proyectos/providencia-trabajos.webp', alt: 'Seguimiento de trabajos con datos identificables ocultos' },
+			{ image: '/proyectos/providencia-calendario.webp', alt: 'Calendario de producción con los textos de las tareas ocultos' },
 		],
 		badges: ['Catálogo', 'Panel de gestión'],
 	},
