@@ -115,12 +115,13 @@ const projectAddress = (href: string) => {
   .project-picker { width: 100cqw; margin-top: .45rem; margin-inline-start: calc((100% - 100cqw) / 2); --marquee-duration: 45s; }
 
   .project-thumb {
-    display: grid; align-content: start; gap: .45rem; text-align: left;
+    display: grid; align-content: start; gap: .45rem; text-align: center;
     flex: 0 0 clamp(13rem, 21vw, 18rem); width: clamp(13rem, 21vw, 18rem); padding: .7rem; color: #071a3d; font-size: .85rem; font-weight: 700;
     border: 1px solid #d8e6f9; border-radius: .75rem; background: #f6faff;
     cursor: pointer; transition: border-color .2s, background .2s;
   }
   .project-thumb:hover, .project-thumb[aria-pressed="true"] { border-color: #2971ed; background: #e9f2ff; }
+  .project-thumb span { text-wrap: balance; }
   .project-thumb img { width: 100%; height: clamp(4.75rem, 11.5vh, 7.25rem); object-fit: contain; }
   .project-thumb:focus-visible, .project-link:focus-visible { outline: 2px solid #0754d1; outline-offset: 3px; }
   @media (min-width: 768px) {
