@@ -7,7 +7,7 @@ const projectAddress = (href: string) => {
   return url.host + (url.pathname === '/' ? '' : url.pathname);
 };
 ---
-<section id="proyectos" class="bg-white px-4 py-24 sm:px-6 lg:px-8" aria-labelledby="project-heading">
+<section id="proyectos" class="project-section bg-white px-4 py-24 sm:px-6 lg:px-8" aria-labelledby="project-heading">
   <div class="mx-auto max-w-7xl" data-project-carousel>
     <h2 id="project-heading" class="text-center text-3xl font-bold text-[#071a3d] sm:text-5xl">Proyectos <span class="text-gradient-blue">seleccionados</span></h2>
 
@@ -72,6 +72,8 @@ const projectAddress = (href: string) => {
 </section>
 
 <style>
+  .project-section { overflow-x: clip; }
+  [data-project-stage] { position: relative; isolation: isolate; }
   .project-slide[hidden] { display: none; }
   .project-slide {
     display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: center; grid-template-rows: auto 1fr;
@@ -88,8 +90,13 @@ const projectAddress = (href: string) => {
   }
   .project-address a { color: #0754d1; text-decoration: underline; text-underline-offset: .22em; }
   .project-address a:focus-visible { outline: 2px solid #0754d1; outline-offset: 4px; }
-  .project-slide[data-active] { animation: project-enter .32s ease-out both; }
-  @keyframes project-enter { from { opacity: .55; } }
+  .project-slide[data-carousel-enter] { animation: project-slide-in .62s cubic-bezier(.22,.8,.3,1) both; }
+  .project-ghost {
+    position: absolute; inset: 0 0 auto; pointer-events: none;
+    animation: project-slide-out .62s cubic-bezier(.22,.8,.3,1) both;
+  }
+  @keyframes project-slide-in { from { transform: translateX(calc(100% + 1.5rem)); } }
+  @keyframes project-slide-out { to { transform: translateX(calc(-100% - 1.5rem)); } }
   .project-copy { padding: clamp(1.25rem, 4vw, 4rem); }
   .project-copy h3 { color: #071a3d; font-size: clamp(1.75rem, 3.3vw, 3.5rem); line-height: 1.08; font-weight: 700; text-wrap: balance; }
   .project-copy p { margin-top: 1rem; color: #495b75; max-width: 45ch; line-height: 1.6; }
@@ -135,7 +142,8 @@ const projectAddress = (href: string) => {
     .project-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .project-slide[data-active] { animation: none; }
+    .project-slide[data-carousel-enter] { animation: none; }
+    .project-ghost { display: none; }
     .project-media img, .project-thumb { transition: none; }
     .project-slide:hover .project-media img, .project-slide:focus-within .project-media img { transform: none; }
   }
@@ -158,6 +166,7 @@ const projectAddress = (href: string) => {
     let rotating = !reducedMotion.matches;
     let inView = !('IntersectionObserver' in window);
     let timer: number | undefined;
+    let outgoing: HTMLElement | null = null;
 
     function schedule() {
       window.clearTimeout(timer);
@@ -169,12 +178,33 @@ const projectAddress = (href: string) => {
     }
 
     function show(index: number, announce = false) {
-      slides[active].hidden = true;
-      slides[active].removeAttribute('data-active');
+      if (index === active) return;
+      const previous = slides[active];
+      outgoing?.remove();
+      outgoing = null;
+      if (!reducedMotion.matches) {
+        const ghost = previous.cloneNode(true) as HTMLElement;
+        ghost.removeAttribute('data-project-slide');
+        ghost.removeAttribute('data-carousel-enter');
+        ghost.classList.add('project-ghost');
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.inert = true;
+        ghost.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+        ghost.style.height = `${previous.offsetHeight}px`;
+        ghost.addEventListener('animationend', event => {
+          if (event.target !== ghost) return;
+          ghost.remove();
+          if (outgoing === ghost) outgoing = null;
+        });
+        stage!.append(ghost);
+        outgoing = ghost;
+      }
+      previous.hidden = true;
+      previous.removeAttribute('data-carousel-enter');
       thumbs[active].setAttribute('aria-pressed', 'false');
       active = index;
       slides[index].hidden = false;
-      slides[index].setAttribute('data-active', '');
+      if (!reducedMotion.matches) slides[index].setAttribute('data-carousel-enter', '');
       thumbs[index].setAttribute('aria-pressed', 'true');
       position!.textContent = `${index + 1} / ${slides.length}`;
       if (announce) announcement!.textContent = `Proyecto ${index + 1} de ${slides.length}: ${slides[index].querySelector('h3')?.textContent}`;
@@ -218,7 +248,12 @@ const projectAddress = (href: string) => {
     }));
     toggle.addEventListener('click', () => setRotation(!rotating));
     reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) setRotation(false);
+      if (reducedMotion.matches) {
+        outgoing?.remove();
+        outgoing = null;
+        slides[active].removeAttribute('data-carousel-enter');
+        setRotation(false);
+      }
     });
     stage.addEventListener('pointerenter', schedule);
     stage.addEventListener('pointerleave', schedule);
