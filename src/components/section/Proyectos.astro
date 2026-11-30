@@ -7,8 +7,8 @@ const projectAddress = (href: string) => {
   return url.host + (url.pathname === '/' ? '' : url.pathname);
 };
 ---
-<section id="proyectos" class="project-section bg-white px-4 py-24 sm:px-6 lg:px-8" aria-labelledby="project-heading">
-  <div class="mx-auto max-w-7xl" data-project-carousel>
+<section id="proyectos" class="project-section bg-white py-24" aria-labelledby="project-heading">
+  <div class="project-container" data-project-carousel>
     <h2 id="project-heading" class="text-center text-3xl font-bold text-[#071a3d] sm:text-5xl">Proyectos <span class="text-gradient-blue">seleccionados</span></h2>
 
     <div class="mt-10" id="avancia-projects" data-project-stage tabindex="0" role="region" aria-label="Carrusel horizontal de proyectos">
@@ -69,10 +69,13 @@ const projectAddress = (href: string) => {
 </section>
 
 <style>
+  .project-section { container-type: inline-size; }
+  .project-container { width: min(calc(100% - 2 * clamp(1rem, 3vw, 2rem)), 80rem); margin-inline: auto; }
   [data-project-stage] {
+    width: calc((100cqw + 100%) / 2);
     display: flex;
     gap: 1rem;
-    padding: .2rem clamp(2.5rem, 9%, 7rem) .7rem 0;
+    padding: .2rem clamp(2rem, 6%, 5.25rem) .7rem 0;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -167,9 +170,8 @@ const projectAddress = (href: string) => {
     let active = 0;
     let rotating = !reducedMotion.matches;
     let inView = !('IntersectionObserver' in window);
-    let frame = 0;
-    let lastTime = 0;
-    let travel = 0;
+    let advanceTimer: number | undefined;
+    let settleTimer: number | undefined;
     let loopWidth = 0;
     let copies: HTMLElement[] = [];
 
@@ -193,22 +195,25 @@ const projectAddress = (href: string) => {
       measureLoop();
     }
 
-    function advance(time: number) {
-      if (lastTime && loopWidth > 0) {
-        const elapsed = Math.min(time - lastTime, 50);
-        travel = (travel + elapsed * Math.max(55, stage!.clientWidth / 7) / 1000) % loopWidth;
-        stage!.scrollLeft = travel;
-      }
-      lastTime = time;
-      frame = requestAnimationFrame(advance);
+    function schedule() {
+      window.clearTimeout(advanceTimer);
+      if (!rotating || !inView || document.hidden || stage!.matches(':focus-within')) return;
+      advanceTimer = window.setTimeout(() => {
+        const lastOffset = offset(slides[slides.length - 1]);
+        if (active === slides.length - 1 && loopWidth > lastOffset) {
+          stage!.scrollTo({ left: loopWidth, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+        } else {
+          scrollToProject(active + 1);
+        }
+      }, 8000);
     }
 
-    function schedule() {
-      cancelAnimationFrame(frame);
-      lastTime = 0;
-      if (!rotating || !inView || document.hidden || stage!.matches(':focus-within')) return;
-      travel = stage!.scrollLeft;
-      frame = requestAnimationFrame(advance);
+    function settle() {
+      if (rotating && loopWidth > 0 && Math.abs(stage!.scrollLeft - loopWidth) < 2) {
+        scrollToProject(0, true);
+      }
+      syncProject();
+      schedule();
     }
 
     function enableManualScroll() {
@@ -250,6 +255,7 @@ const projectAddress = (href: string) => {
 
     function setRotation(value: boolean) {
       if (value && !stage!.hasAttribute('data-flow')) prepareLoop();
+      if (!value && rotating) stage!.scrollTo({ left: stage!.scrollLeft, behavior: 'instant' });
       rotating = value;
       toggle!.textContent = rotating ? 'Pausar rotación' : 'Reanudar rotación';
       schedule();
@@ -293,7 +299,11 @@ const projectAddress = (href: string) => {
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) setRotation(false);
     });
-    stage.addEventListener('scroll', syncProject, { passive: true });
+    stage.addEventListener('scroll', () => {
+      syncProject();
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(settle, 140);
+    }, { passive: true });
     window.addEventListener('resize', measureLoop);
     stage.addEventListener('keydown', (event) => {
       if (event.target !== stage || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
