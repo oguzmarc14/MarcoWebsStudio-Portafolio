@@ -36,8 +36,8 @@ interface PortfolioProject {
 	alt: string;
 	href: string;
 	status?: string;
-	caption?: string;
-	photos: { image: string; alt: string; caption?: string }[];
+	caption: string;
+	photos: { image: string; alt: string; caption: string }[];
 	badges: string[];
 }
 
@@ -47,16 +47,17 @@ export const projectItems: PortfolioProject[] = [
 		description: 'NutriA reúne el expediente clínico, las mediciones, los planes alimenticios y las citas en un mismo espacio de trabajo. Desde el panel de pacientes, el equipo puede consultar los avisos pendientes, revisar el seguimiento y continuar la atención de cada persona.',
 		image: '/nutria.webp',
 		alt: 'Panel de pacientes de NutriA con datos anonimizados',
+		caption: "Panel de pacientes. Las fichas reúnen avisos, mediciones y próximas consultas para retomar la atención desde un solo lugar.",
 		href: 'https://nutri-a-six.vercel.app/',
 		photos: [
-			{ image: '/proyectos/nutria-resumen.webp', alt: 'Resumen de la clínica con indicadores ocultos' },
-			{ image: '/proyectos/nutria-mediciones.webp', alt: 'Comparación de mediciones con valores ocultos' },
-			{ image: '/proyectos/nutria-calculo.webp', alt: 'Herramienta de cálculo nutricional con resultados ocultos' },
-			{ image: '/proyectos/nutria-seguimiento.webp', alt: 'Seguimiento de comidas con datos del paciente ocultos' },
-			{ image: '/proyectos/nutria-plan.webp', alt: 'Editor de planes alimenticios con datos ocultos' },
-			{ image: '/proyectos/nutria-citas.webp', alt: 'Calendario de citas con datos de las consultas ocultos' },
-			{ image: '/proyectos/nutria-horarios.webp', alt: 'Configuración de horarios y días no laborables' },
-			{ image: '/proyectos/nutria-acceso.webp', alt: 'Página pública de NutriA' },
+			{ image: '/proyectos/nutria-resumen.webp', alt: 'Resumen de la clínica con indicadores ocultos', caption: "Resumen de la clínica. El tablero organiza los indicadores de pacientes y los gráficos de seguimiento." },
+			{ image: '/proyectos/nutria-mediciones.webp', alt: 'Comparación de mediciones con valores ocultos', caption: "Mediciones. La tabla compara registros por fecha y permite seleccionar un indicador para revisar su evolución." },
+			{ image: '/proyectos/nutria-calculo.webp', alt: 'Herramienta de cálculo nutricional con resultados ocultos', caption: "Cálculo nutricional. El profesional puede ajustar los parámetros y revisar las estimaciones de energía y macronutrientes antes de guardar un borrador." },
+			{ image: '/proyectos/nutria-seguimiento.webp', alt: 'Seguimiento de comidas con datos del paciente ocultos', caption: "Seguimiento. El panel reúne el cumplimiento del plan, la actividad alimenticia y los registros que se pueden filtrar por fecha." },
+			{ image: '/proyectos/nutria-plan.webp', alt: 'Editor de planes alimenticios con datos ocultos', caption: "Editor de planes. La pantalla permite organizar comidas y platillos, con un panel lateral que muestra cómo se distribuyen las metas del plan." },
+			{ image: '/proyectos/nutria-citas.webp', alt: 'Calendario de citas con datos de las consultas ocultos', caption: "Agenda. Las vistas de mes, semana, día y lista permiten consultar las citas y distinguir sus estados por color." },
+			{ image: '/proyectos/nutria-horarios.webp', alt: 'Configuración de horarios y días no laborables', caption: "Disponibilidad. La clínica puede definir su horario, marcar descansos y bloquear días para nuevas reservas." },
+			{ image: '/proyectos/nutria-acceso.webp', alt: 'Página pública de NutriA', caption: "Sitio público. La portada presenta NutriA a profesionales y pacientes, con accesos para conocer la plataforma e iniciar sesión." },
 		],
 		badges: ['React', 'Node.js', 'MongoDB'],
 	},
@@ -65,11 +66,12 @@ export const projectItems: PortfolioProject[] = [
 		description: 'Portafolio inmobiliario para presentar terrenos y propiedades en venta. El visitante puede filtrar el catálogo por tipo de propiedad, ubicar los inmuebles en un mapa interactivo y solicitar una cita con la agencia por WhatsApp.',
 		image: '/proyectos/noe-inicio.webp',
 		alt: 'Portada del sitio inmobiliario de Noé Aguilera',
+		caption: "Portada inmobiliaria. La imagen de apertura presenta a Noé Aguilera y dirige al visitante a los terrenos disponibles o al video de presentación.",
 		href: 'https://noeaguilera.com',
 		photos: [
-			{ image: '/proyectos/noe-catalogo.webp', alt: 'Catálogo inmobiliario con filtros por tipo de propiedad' },
-			{ image: '/proyectos/noe-mapa.webp', alt: 'Mapa interactivo de propiedades de Noé Aguilera' },
-			{ image: '/proyectos/noe-citas.webp', alt: 'Formulario de citas y mapa de la oficina inmobiliaria' },
+			{ image: '/proyectos/noe-catalogo.webp', alt: 'Catálogo inmobiliario con filtros por tipo de propiedad', caption: "Catálogo de propiedades. Los filtros ayudan a elegir un tipo de inmueble y las fichas reúnen fotos, medidas, precios y accesos al detalle." },
+			{ image: '/proyectos/noe-mapa.webp', alt: 'Mapa interactivo de propiedades de Noé Aguilera', caption: "Mapa de propiedades. Los marcadores y su leyenda permiten ubicar los inmuebles y distinguir sus categorías." },
+			{ image: '/proyectos/noe-citas.webp', alt: 'Formulario de citas y mapa de la oficina inmobiliaria', caption: "Citas con la agencia. La sección combina el mapa de la oficina con un formulario que prepara una solicitud por WhatsApp." },
 		],
 		badges: ['Inmobiliaria', 'Ventas', 'Responsive'],
 	},
@@ -94,11 +96,15 @@ export const projectItems: PortfolioProject[] = [
 	{
 		title: 'Nutrióloga Alondra',
 		description: 'Sitio profesional para la nutrióloga Alondra Aldana. Presenta su consulta y su enfoque de atención en Encarnación de Díaz, Jalisco, con una vía directa para que las personas puedan solicitar una cita desde el celular.',
-		image: '/Alondra.webp',
-		alt: 'Proyecto de nutrióloga Alondra',
+		image: '/proyectos/alondra-sobre-mi.webp',
+		alt: "Perfil profesional y retrato de Alondra Aldana",
+		caption: "Sobre Alondra. El retrato y la presentación explican su enfoque de consulta y las áreas de nutrición que atiende.",
 		href: 'https://alondraaldananutricion.vercel.app/',
 		photos: [
-			{ image: '/proyectos/alondra-sitio.webp', alt: 'Portada de Alondra Aldana Nutrición' },
+			{ image: '/proyectos/alondra-servicios.webp', alt: "Tarjetas de servicios en ¿Por qué elegir a Alondra Aldana?", caption: "¿Por qué elegir a Alondra Aldana? Las tarjetas con efecto giratorio presentan cada servicio y revelan más detalles mediante «Saber más»." },
+			{ image: '/proyectos/alondra-planes.webp', alt: "Comparación visual de tres planes mensuales", caption: "Planes mensuales. La pantalla compara Básico, Duo y Premium, muestra qué incluye cada uno y ofrece un botón para elegirlo." },
+			{ image: '/proyectos/alondra-beneficios.webp', alt: "Tarjetas de beneficios del acompañamiento nutricional", caption: "Beneficios. La sección organiza los objetivos del acompañamiento, como mejorar la energía diaria, cuidar el rendimiento físico y trabajar la relación con la comida." },
+			{ image: '/proyectos/alondra-contacto.webp', alt: "Formulario de contacto y campo para el objetivo principal", caption: "Contacto. El formulario permite indicar un objetivo, dejar un mensaje y autorizar el contacto para recibir información sobre consultas y seguimiento." },
 		],
 		badges: ['Salud', 'Branding', 'Citas'],
 	},
@@ -123,9 +129,10 @@ export const projectItems: PortfolioProject[] = [
 		description: 'Catálogo web de baterías industriales para que los clientes puedan explorar la oferta antes de comprar. La navegación organiza los productos y el acceso a WhatsApp permite consultar qué batería se ajusta a sus necesidades.',
 		image: '/Gibs.webp',
 		alt: 'Proyecto de venta de baterías',
+		caption: "Vista en dos dispositivos. El montaje muestra cómo se adapta el sitio de baterías industriales a escritorio y celular.",
 		href: 'https://gibs1.vercel.app/',
 		photos: [
-			{ image: '/proyectos/gibs-sitio.webp', alt: 'Portada de GIBS y sus accesos para cotizar o ver baterías' },
+			{ image: '/proyectos/gibs-sitio.webp', alt: 'Portada de GIBS y sus accesos para cotizar o ver baterías', caption: "Portada de GIBS. La página presenta el servicio de inspección y reparación y ofrece accesos directos para cotizar o consultar las baterías." },
 		],
 		badges: ['Catálogo', 'WhatsApp', 'Conversión'],
 	},
@@ -134,14 +141,15 @@ export const projectItems: PortfolioProject[] = [
 		description: 'Catálogo público de cubiertas, acabados y accesorios, organizado por tipo de producto para facilitar la consulta. El proyecto también incluye un panel interno para dar seguimiento a trabajos por etapa, coordinar al personal y consultar los indicadores del taller.',
 		image: '/proyectos/providencia-portada.webp',
 		alt: 'Portada pública de Mármoles y Granitos La Providencia',
+		caption: "Portada de La Providencia. Una cubierta de piedra ambienta la presentación del taller y da paso a las opciones para cotizar o ver trabajos.",
 		href: 'https://marmolesygranitoslaprovidencia.vercel.app/catalogo',
 		photos: [
-			{ image: '/proyectos/providencia-catalogo.webp', alt: 'Catálogo público de cubiertas y acabados' },
-			{ image: '/proyectos/providencia-panel.webp', alt: 'Panel interno de La Providencia con los nombres de trabajos ocultos' },
-			{ image: '/proyectos/providencia-clientes.webp', alt: 'Directorio de clientes con nombres y datos de contacto ocultos' },
-			{ image: '/proyectos/providencia-trabajadores.webp', alt: 'Directorio de trabajadores con nombres y teléfonos ocultos' },
-			{ image: '/proyectos/providencia-trabajos.webp', alt: 'Seguimiento de trabajos con datos identificables ocultos' },
-			{ image: '/proyectos/providencia-calendario.webp', alt: 'Calendario de producción con los textos de las tareas ocultos' },
+			{ image: '/proyectos/providencia-catalogo.webp', alt: 'Catálogo público de cubiertas y acabados', caption: "Catálogo público. La navegación por categorías ayuda a encontrar cubiertas, acabados y accesorios y a consultar sus fichas." },
+			{ image: '/proyectos/providencia-panel.webp', alt: 'Panel interno de La Providencia con los nombres de trabajos ocultos', caption: "Panel de gestión. Los indicadores y el resumen por etapa muestran cómo el taller puede organizar sus trabajos y revisar el avance." },
+			{ image: '/proyectos/providencia-clientes.webp', alt: 'Directorio de clientes con nombres y datos de contacto ocultos', caption: "Directorio de clientes. La pantalla permite buscar registros y abrir la ficha con el historial de trabajos de cada cliente." },
+			{ image: '/proyectos/providencia-trabajadores.webp', alt: 'Directorio de trabajadores con nombres y teléfonos ocultos', caption: "Directorio de trabajadores. Las fichas organizan los puestos, los estados y los accesos de seguimiento del personal." },
+			{ image: '/proyectos/providencia-trabajos.webp', alt: 'Seguimiento de trabajos con datos identificables ocultos', caption: "Control de trabajos. Cada ficha muestra las etapas de producción y reúne la información necesaria para coordinar la fabricación y la instalación." },
+			{ image: '/proyectos/providencia-calendario.webp', alt: 'Calendario de producción con los textos de las tareas ocultos', caption: "Calendario de producción. Las barras de colores muestran la prioridad y la duración de las tareas de fabricación e instalación." },
 		],
 		badges: ['Catálogo', 'Panel de gestión'],
 	},
