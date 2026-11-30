@@ -1,15 +1,164 @@
 ---
 import { projectItems } from '../../data/landing';
-import SectionHeading from '../ui/SectionHeading.astro';
+
+const projects = [projectItems[1], projectItems[0], ...projectItems.slice(2)];
 ---
-<section id="proyectos" class="bg-white px-4 py-24 sm:px-6 lg:px-8">
- <div class="mx-auto max-w-7xl">
-  <SectionHeading eyebrow="Nuestros proyectos" title="Soluciones que generan resultados." description="Conservamos nuestros trabajos reales: cada proyecto muestra cómo la tecnología puede resolver una necesidad distinta." />
-  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-    {projectItems.map((p,i)=><article class="light-card overflow-hidden" data-reveal style={`--reveal-delay:${i*70}ms`}>
-     {p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer" class="block h-56 overflow-hidden bg-slate-100"><img src={p.image} alt={p.alt} class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="lazy"/></a> : <div class="block h-56 overflow-hidden bg-slate-100"><img src={p.image} alt={p.alt} class="h-full w-full object-cover" loading="lazy"/></div>}
-     <div class="p-5"><div class="flex flex-wrap items-center gap-2"><h3 class="font-bold text-[#071a3d]">{p.title}</h3>{p.status && <span class="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-amber-700">{p.status}</span>}</div><p class="mt-2 text-sm leading-6 text-slate-500">{p.description}</p><div class="mt-4 flex flex-wrap gap-2">{p.badges.map(b=><span class="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-600">{b}</span>)}</div>{p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-600">Ver proyecto <i class="fa-solid fa-arrow-right text-xs"></i></a> : <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-amber-700"><i class="fa-solid fa-clock text-xs"></i>{p.status}</span>}</div>
-   </article>)}
+<section id="proyectos" class="bg-white px-4 py-24 sm:px-6 lg:px-8" aria-labelledby="project-heading">
+  <div class="mx-auto max-w-7xl" data-project-carousel>
+    <h2 id="project-heading" class="text-center text-3xl font-bold text-[#071a3d] sm:text-5xl">Proyectos <span class="text-gradient-blue">seleccionados</span></h2>
+
+    <div class="mt-10" id="avancia-projects" data-project-stage>
+      {projects.map((project, index) => (
+        <article class="project-slide" data-project-slide hidden={index !== 0}>
+          <div class="project-copy">
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+            {project.href
+              ? <a class="project-link" href={project.href} target="_blank" rel="noopener noreferrer">Ver proyecto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              : <span class="project-status">{project.status}</span>}
+          </div>
+          <div class="project-media">
+            <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="sr-only" data-project-announcement aria-live="polite" aria-atomic="true"></p>
+
+    <div data-project-controls hidden>
+      <div class="control-row">
+        <span class="project-position" data-project-position>1 / {projects.length}</span>
+        <button type="button" class="rotation-toggle" data-project-toggle aria-controls="avancia-projects">Pausar rotación</button>
+      </div>
+      <div class="project-picker" role="group" aria-label="Elegir proyecto">
+        {projects.map((project, index) => (
+          <button type="button" class="project-thumb" data-project-thumb aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="avancia-projects">
+            <img src={project.image} alt="" loading="lazy" decoding="async" />
+            <span>{project.title}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <noscript>
+      <ul class="mt-5 flex flex-wrap gap-4">
+        {projects.slice(1).map(project => (
+          <li>{project.href ? <a class="project-link" href={project.href}>{project.title}</a> : `${project.title} · ${project.status}`}</li>
+        ))}
+      </ul>
+    </noscript>
   </div>
- </div>
 </section>
+
+<style>
+  .project-slide[hidden] { display: none; }
+  .project-slide {
+    display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: center;
+    overflow: hidden; border: 1px solid #d8e6f9; border-radius: 1.2rem;
+    background: #f6faff; min-height: 24rem;
+  }
+  .project-slide[data-active] { animation: project-enter .32s ease-out both; }
+  @keyframes project-enter { from { opacity: .55; } }
+  .project-copy { padding: clamp(1.25rem, 4vw, 4rem); }
+  .project-copy h3 { color: #071a3d; font-size: clamp(1.75rem, 3.3vw, 3.5rem); line-height: 1.08; font-weight: 700; text-wrap: balance; }
+  .project-copy p { margin-top: 1rem; color: #495b75; max-width: 34ch; line-height: 1.6; }
+  .project-link, .project-status { display: inline-flex; align-items: center; gap: .6rem; color: #0754d1; font-weight: 700; margin-top: 1.25rem; }
+  .project-link:hover { text-decoration: underline; text-underline-offset: .25rem; }
+  .project-status { color: #974202; }
+  .project-media { display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; padding: clamp(.8rem, 2vw, 1.6rem); }
+  .project-media img { width: 100%; height: 100%; min-height: 0; object-fit: contain; transition: transform .32s ease-out; }
+  .project-slide:hover .project-media img, .project-slide:focus-within .project-media img { transform: scale(1.025); }
+  .control-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-block: .8rem 1rem; }
+  .project-position { color: #495b75; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .rotation-toggle { min-height: 2.75rem; border: 1px solid #c6dafa; border-radius: .55rem; color: #0754d1; background: #f6faff; padding: .45rem .8rem; font-weight: 700; cursor: pointer; }
+  .rotation-toggle:hover { background: #e9f2ff; }
+  .project-picker { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .65rem; }
+  .project-thumb {
+    display: grid; align-content: start; gap: .45rem; text-align: left;
+    padding: .55rem; color: #071a3d; font-size: .85rem; font-weight: 700;
+    border: 1px solid #d8e6f9; border-radius: .75rem; background: #f6faff;
+    cursor: pointer; transition: border-color .2s, background .2s;
+  }
+  .project-thumb:hover, .project-thumb[aria-pressed="true"] { border-color: #2971ed; background: #e9f2ff; }
+  .project-thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+  .project-thumb:focus-visible, .rotation-toggle:focus-visible, .project-link:focus-visible { outline: 2px solid #0754d1; outline-offset: 3px; }
+  @media (max-width: 767px) {
+    .project-slide { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .project-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 420px) {
+    .project-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-slide[data-active] { animation: none; }
+    .project-media img, .project-thumb { transition: none; }
+    .project-slide:hover .project-media img, .project-slide:focus-within .project-media img { transform: none; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector('[data-project-carousel]');
+  const stage = root?.querySelector<HTMLElement>('[data-project-stage]');
+  const controls = root?.querySelector<HTMLElement>('[data-project-controls]');
+  const toggle = controls?.querySelector<HTMLButtonElement>('[data-project-toggle]');
+  const position = controls?.querySelector('[data-project-position]');
+  const announcement = root?.querySelector('[data-project-announcement]');
+  const slides = [...(stage?.querySelectorAll<HTMLElement>('[data-project-slide]') ?? [])];
+  const thumbs = [...(controls?.querySelectorAll<HTMLButtonElement>('[data-project-thumb]') ?? [])];
+
+  if (stage && controls && toggle && position && announcement && slides.length > 1) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const hover = matchMedia('(hover: hover)');
+    let active = 0;
+    let rotating = !reducedMotion.matches;
+    let inView = !('IntersectionObserver' in window);
+    let timer: number | undefined;
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (!rotating || !inView || document.hidden || (hover.matches && stage!.matches(':hover')) || stage!.matches(':focus-within')) return;
+      timer = window.setTimeout(() => {
+        show((active + 1) % slides.length);
+        schedule();
+      }, 5000);
+    }
+
+    function show(index: number, announce = false) {
+      slides[active].hidden = true;
+      slides[active].removeAttribute('data-active');
+      thumbs[active].setAttribute('aria-pressed', 'false');
+      active = index;
+      slides[index].hidden = false;
+      slides[index].setAttribute('data-active', '');
+      thumbs[index].setAttribute('aria-pressed', 'true');
+      position!.textContent = `${index + 1} / ${slides.length}`;
+      if (announce) announcement!.textContent = `Proyecto ${index + 1} de ${slides.length}: ${slides[index].querySelector('h3')?.textContent}`;
+    }
+
+    function setRotation(value: boolean) {
+      rotating = value;
+      toggle!.textContent = rotating ? 'Pausar rotación' : 'Reanudar rotación';
+      schedule();
+    }
+
+    controls.hidden = false;
+    thumbs.forEach((thumb, index) => thumb.addEventListener('click', () => {
+      setRotation(false);
+      show(index, true);
+    }));
+    toggle.addEventListener('click', () => setRotation(!rotating));
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) setRotation(false);
+    });
+    stage.addEventListener('pointerenter', schedule);
+    stage.addEventListener('pointerleave', schedule);
+    stage.addEventListener('focusin', () => setRotation(false));
+    document.addEventListener('visibilitychange', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        schedule();
+      }, { threshold: .25 }).observe(stage);
+    }
+    setRotation(rotating);
+  }
+</script>

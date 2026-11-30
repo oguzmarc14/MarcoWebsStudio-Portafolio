@@ -1,20 +1,154 @@
 ---
-import SectionHeading from '../ui/SectionHeading.astro';
-const services=[
- ['fa-code','Software a medida','Sistemas, plataformas y aplicaciones diseñadas para tu operación.'],
- ['fa-gears','Automatización','Conectamos tus procesos, herramientas y datos para ahorrar tiempo y costos.'],
- ['fa-chart-simple','Inteligencia aplicada','Implementamos IA donde realmente genera valor en tu negocio.'],
- ['fa-layer-group','Desarrollo web','Sitios web y soluciones digitales modernas, rápidas y escalables.']
+const services = [
+  { icon: 'fa-code', title: 'Software a medida', description: 'Sistemas, plataformas y aplicaciones diseñadas para tu operación.', diagram: 'software' },
+  { icon: 'fa-gears', title: 'Automatización', description: 'Conectamos tus procesos, herramientas y datos para ahorrar tiempo y costos.', diagram: 'flow' },
+  { icon: 'fa-chart-simple', title: 'Inteligencia aplicada', description: 'Implementamos IA donde realmente genera valor en tu negocio.', diagram: 'intelligence' },
+  { icon: 'fa-layer-group', title: 'Desarrollo web', description: 'Sitios web y soluciones digitales modernas, rápidas y escalables.', diagram: 'web' },
+];
+const metrics = [
+  { value: '+15', label: 'Proyectos realizados', count: 15, prefix: '+' },
+  { value: '100%', label: 'Soluciones a medida', count: 100, suffix: '%' },
+  { value: '24/7', label: 'Tecnología disponible' },
+  { value: '∞', label: 'Posibilidades de crecimiento' },
 ];
 ---
-<section id="servicios" class="bg-[#fbfdff] px-4 py-24 sm:px-6 lg:px-8">
- <div class="mx-auto max-w-7xl">
-  <div class="text-center"><p class="text-xs font-bold uppercase tracking-[.24em] text-blue-600">Nuestras soluciones</p><h2 class="mt-3 text-3xl font-bold text-[#071a3d] sm:text-5xl">Tecnología para hacer <span class="text-gradient-blue">avanzar tu negocio.</span></h2><p class="mt-4 text-slate-500">Convertimos procesos, ideas y oportunidades en soluciones que impulsan el avance de tu empresa.</p></div>
-  <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-   {services.map((s,i)=><article class="light-card p-7" data-reveal style={`--reveal-delay:${i*70}ms`}><div class="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-blue-50"><i class={`fa-solid ${s[0]} text-xl text-blue-600`}></i></div><h3 class="text-lg font-bold text-[#071a3d]">{s[1]}</h3><p class="mt-3 text-sm leading-6 text-slate-500">{s[2]}</p><a href="#contacto" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-600">Conocer más <i class="fa-solid fa-arrow-right text-xs"></i></a></article>)}
+<section id="servicios" class="solutions px-4 py-24 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-7xl">
+    <div class="text-center">
+      <p class="text-xs font-bold uppercase tracking-[.24em] text-blue-600">Nuestras soluciones</p>
+      <h2 class="mt-3 text-3xl font-bold text-[#071a3d] sm:text-5xl">Tecnología para hacer <span class="text-gradient-blue">avanzar tu negocio.</span></h2>
+      <p class="mt-4 text-slate-600">Convertimos procesos, ideas y oportunidades en soluciones que impulsan el avance de tu empresa.</p>
+    </div>
+    <div class="mt-12 grid gap-5 md:grid-cols-2">
+      {services.map(service => (
+        <article class="solution">
+          <div>
+            <div class="solution-icon" aria-hidden="true"><i class={`fa-solid ${service.icon}`}></i></div>
+            <h3 class="mt-4 text-xl font-bold text-[#071a3d]">{service.title}</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">{service.description}</p>
+            <a href="#contacto" class="solution-link" aria-label={`Conocer más sobre ${service.title}`}>Conocer más <i aria-hidden="true" class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class:list={['diagram', service.diagram]} aria-hidden="true">
+            {service.diagram === 'flow' ? (
+              <><span><i class="fa-solid fa-play"></i></span><span><i class="fa-solid fa-gear"></i></span><span><i class="fa-solid fa-check"></i></span></>
+            ) : (
+              <><span></span><span><i class={`fa-solid ${service.icon}`}></i></span><span></span></>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    <dl class="metrics mt-9 grid grid-cols-2 overflow-hidden rounded-2xl sm:grid-cols-4">
+      {metrics.map(metric => (
+        <div class="metric">
+          <dt class="text-sm text-blue-100">{metric.label}</dt>
+          <dd class="metric-value text-3xl font-bold sm:text-4xl" aria-label={metric.value}>
+            <span aria-hidden="true" data-count={metric.count} data-prefix={metric.prefix} data-suffix={metric.suffix}>{metric.value}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
   </div>
-  <div class="mt-10 grid overflow-hidden rounded-2xl border border-blue-100 bg-blue-50/50 sm:grid-cols-4">
-   {[['+15','Proyectos realizados'],['100%','Soluciones a medida'],['24/7','Tecnología disponible'],['∞','Posibilidades de crecimiento']].map((x,i)=><div class="px-5 py-6 text-center sm:border-r sm:border-blue-100 sm:last:border-r-0"><p class="text-3xl font-bold text-blue-600">{x[0]}</p><p class="mt-1 text-xs text-slate-500">{x[1]}</p></div>)}
-  </div>
- </div>
 </section>
+
+<style>
+  .solutions { background: #f6faff; }
+  .solution {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.65rem, 2vw, 2rem);
+    padding: clamp(1.15rem, 3vw, 2rem);
+    border: 1px solid #d7e5fa;
+    border-radius: 1rem;
+    background: linear-gradient(125deg, #fff 35%, #f2f7ff);
+    transition: border-color .25s, box-shadow .25s, transform .25s;
+  }
+  .solution:hover, .solution:focus-within {
+    border-color: #2971ed;
+    box-shadow: 0 12px 28px #075ee81c;
+    transform: translateY(-3px);
+  }
+  .solution-icon {
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+    border-radius: 50%; background: #e9f2ff; color: #075ee8; font-size: 1.15rem;
+  }
+  .solution-link {
+    display: inline-flex; align-items: center; gap: .6rem; margin-top: 1rem;
+    min-height: 2rem; font-size: .875rem; font-weight: 700; color: #0754d1;
+  }
+  .solution-link i { font-size: .75rem; transition: transform .22s ease-out; }
+  .solution:hover .solution-link i, .solution:focus-within .solution-link i { transform: translateX(4px); }
+  .diagram {
+    position: relative; min-height: 7rem; width: 100%; max-width: 13rem; margin-inline: auto;
+    display: grid; place-items: center; color: #075ee8; isolation: isolate;
+  }
+  .diagram:not(.flow) span {
+    position: absolute; display: grid; place-items: center; width: 65%; height: 65%;
+    border: 1px solid #77a8f9; border-radius: .35rem; background: #ecf4ff;
+    transition: transform .3s ease-out, background .3s ease-out;
+  }
+  .diagram:not(.flow) span:first-child { transform: translate(16%, -18%); }
+  .diagram:not(.flow) span:nth-child(2) { z-index: 1; background: #f5f9ff; }
+  .diagram:not(.flow) span:last-child { transform: translate(-16%, 18%); }
+  .diagram i { font-size: clamp(.85rem, 2vw, 1.65rem); }
+  .intelligence span { rotate: -19deg; }
+  .intelligence i { rotate: 19deg; }
+  .web span:nth-child(2)::before { content: ''; position: absolute; inset: .8rem 0 auto; border-top: 1px solid #77a8f9; }
+  .solution:hover .diagram:not(.flow) span:first-child, .solution:focus-within .diagram:not(.flow) span:first-child { transform: translate(25%, -25%); }
+  .solution:hover .diagram:not(.flow) span:last-child, .solution:focus-within .diagram:not(.flow) span:last-child { transform: translate(-25%, 25%); }
+  .flow { display: flex; align-items: center; justify-content: space-between; gap: .25rem; }
+  .flow::before { content: ''; position: absolute; inset: 50% 8% auto; border-top: 1px solid #75a5f5; z-index: -1; }
+  .flow span {
+    display: grid; place-items: center; width: clamp(1.7rem, 3vw, 2.6rem); aspect-ratio: 1;
+    border: 1px solid #77a8f9; border-radius: 50%; background: #f5f9ff;
+  }
+  .flow span i { font-size: clamp(.62rem, 1.4vw, 1rem); }
+  .solution:hover .flow span, .solution:focus-within .flow span { animation: activate .55s ease-out both; }
+  .solution .flow span:nth-child(2) { animation-delay: .12s; }
+  .solution .flow span:nth-child(3) { animation-delay: .24s; }
+  @keyframes activate {
+    50% { box-shadow: 0 0 1rem #075ee88a; transform: scale(1.12); }
+    100% { border-color: #075ee8; background: #e0eeff; }
+  }
+  .metrics { background: #071a3d; color: white; }
+  .metric {
+    display: flex; flex-direction: column-reverse; justify-content: center; gap: .35rem;
+    padding: 1.3rem .65rem; text-align: center;
+    box-shadow: inset -1px -1px #dae9ff26;
+  }
+  .metric-value { font-variant-numeric: tabular-nums; }
+  .metrics[data-entered] .metric-value { animation: metric-enter .45s ease-out both; }
+  @keyframes metric-enter { from { opacity: .35; transform: translateY(5px); } }
+  @media (max-width: 400px) { .solution { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) {
+    .solution, .solution-link i, .diagram span { transition: none; }
+    .solution:hover, .solution:focus-within { transform: none; }
+    .solution:hover .flow span, .solution:focus-within .flow span, .metrics[data-entered] .metric-value { animation: none; }
+  }
+</style>
+
+<script>
+  const metrics = document.querySelector('.metrics');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (metrics && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (reducedMotion.matches) return;
+      metrics.setAttribute('data-entered', '');
+      const counters = [...metrics.querySelectorAll<HTMLElement>('[data-count]')];
+      const start = performance.now();
+      function update(now: number) {
+        const progress = reducedMotion.matches ? 1 : Math.min((now - start) / 850, 1);
+        for (const counter of counters) {
+          const value = Math.round(Number(counter.dataset.count) * (1 - (1 - progress) ** 3));
+          counter.textContent = `${counter.dataset.prefix ?? ''}${value}${counter.dataset.suffix ?? ''}`;
+        }
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }, { threshold: .4 });
+    observer.observe(metrics);
+  }
+</script>
