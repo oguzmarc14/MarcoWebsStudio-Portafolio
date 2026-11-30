@@ -26,7 +26,8 @@
   margin: 0; padding: .35rem var(--marquee-gap) .45rem 0; list-style: none;
 }
 .marquee-track { animation: avancia-marquee var(--marquee-duration, 45s) linear infinite; }
-.marquee:hover .marquee-track, .marquee:has(:focus-visible) .marquee-track, .marquee[data-dragging] .marquee-track { animation-play-state: paused; }
+@media (hover: hover) { .marquee:hover .marquee-track { animation-play-state: paused; } }
+.marquee:has(:focus-visible) .marquee-track, .marquee[data-dragging] .marquee-track { animation-play-state: paused; }
 .marquee[data-manual] { overflow-x: auto; }
 .marquee[data-manual] .marquee-track { animation: none; }
 .marquee[data-manual] .marquee-group { min-width: 0; }

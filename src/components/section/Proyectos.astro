@@ -70,7 +70,8 @@ const projectAddress = (href: string) => {
 <style>
   .project-section { container-type: inline-size; padding-block: clamp(1.1rem, 2.8vh, 2.4rem); scroll-margin-top: 5rem; }
   .project-stage { margin-top: clamp(.65rem, 1.6vh, 1.15rem); }
-  .project-picker { cursor: grab; }
+  .project-picker { cursor: grab; touch-action: pan-y pinch-zoom; }
+  .project-picker[data-manual] { touch-action: auto; }
   .project-picker[data-dragging], .project-picker[data-dragging] .project-thumb { cursor: grabbing; user-select: none; }
   .project-container { width: min(calc(100% - 2 * clamp(1rem, 3vw, 2rem)), 98rem); margin-inline: auto; }
   .project-slide[hidden] { display: none; }
@@ -138,8 +139,12 @@ const projectAddress = (href: string) => {
   }
   @media (max-width: 767px) {
     .project-slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; min-height: 0; }
+    .project-media { aspect-ratio: 16 / 9; padding-inline: .65rem; }
+    .project-copy { padding-bottom: .65rem; }
+    .project-thumb { flex-basis: 12.5rem; width: 12.5rem; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .project-picker { touch-action: auto; }
     .project-media img, .project-thumb { transition: none; }
     .project-slide:hover .project-media img, .project-slide:focus-within .project-media img { transform: none; }
   }
@@ -189,30 +194,32 @@ const projectAddress = (href: string) => {
     const track = picker.querySelector('.marquee-track');
     let pointerId: number | null = null;
     let startX = 0;
+    let startY = 0;
     let startTime = 0;
     let dragging = false;
     let ignoreClick = false;
 
     picker.addEventListener('pointerdown', event => {
-      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      ignoreClick = false;
       const animation = track?.getAnimations()[0];
       if (!animation || typeof animation.currentTime !== 'number') return;
-      ignoreClick = false;
       pointerId = event.pointerId;
       startX = event.clientX;
+      startY = event.clientY;
       startTime = animation.currentTime;
     });
 
     picker.addEventListener('pointermove', event => {
       if (event.pointerId !== pointerId || !track) return;
-      if (!(event.buttons & 1)) {
+      if (event.pointerType === 'mouse' && !(event.buttons & 1)) {
         pointerId = null;
         dragging = false;
         picker.removeAttribute('data-dragging');
         return;
       }
       const delta = event.clientX - startX;
-      if (!dragging && Math.abs(delta) < 6) return;
+      if (!dragging && (Math.abs(delta) < 8 || Math.abs(delta) < Math.abs(event.clientY - startY))) return;
       if (!dragging) {
         dragging = true;
         picker.setAttribute('data-dragging', '');
@@ -234,8 +241,11 @@ const projectAddress = (href: string) => {
     }
     picker.addEventListener('pointerup', endDrag);
     picker.addEventListener('pointercancel', endDrag);
+    picker.addEventListener('lostpointercapture', event => {
+      if (event.target === picker) endDrag(event);
+    });
     picker.addEventListener('click', event => {
-      if (!ignoreClick) return;
+      if (!ignoreClick || event.detail === 0) return;
       event.preventDefault();
       event.stopPropagation();
       ignoreClick = false;
