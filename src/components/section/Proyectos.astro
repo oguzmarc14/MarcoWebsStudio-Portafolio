@@ -7,11 +7,11 @@ const projectAddress = (href: string) => {
   return url.host + (url.pathname === '/' ? '' : url.pathname);
 };
 ---
-<section id="proyectos" class="project-section bg-white py-24" aria-labelledby="project-heading">
+<section id="proyectos" class="project-section bg-white" aria-labelledby="project-heading">
   <div class="project-container" data-project-carousel>
     <h2 id="project-heading" class="text-center text-3xl font-bold text-[#071a3d] sm:text-5xl">Proyectos <span class="text-gradient-blue">seleccionados</span></h2>
 
-    <div class="mt-10" id="avancia-projects" data-project-stage role="region" aria-label="Proyecto seleccionado">
+    <div class="project-stage" id="avancia-projects" data-project-stage role="region" aria-label="Proyecto seleccionado">
       {projects.map((project, index) => (
         <article class="project-slide" data-project-slide>
           <div class="project-address">
@@ -54,7 +54,6 @@ const projectAddress = (href: string) => {
           <span class="project-position" data-project-position>1 / {projects.length}</span>
           <button type="button" class="rotation-toggle" data-project-next aria-label="Proyecto siguiente" aria-controls="avancia-projects">→</button>
         </div>
-        <button type="button" class="rotation-toggle" data-marquee-toggle aria-controls="avancia-project-picker">Pausar miniaturas</button>
       </div>
       <div class="project-picker marquee" id="avancia-project-picker" role="group" aria-label="Elegir proyecto">
         <div class="marquee-track">
@@ -63,7 +62,7 @@ const projectAddress = (href: string) => {
               {projects.map((project, index) => (
                 <button type="button" class="project-thumb" data-project-thumb={index}
                   tabindex={copy ? -1 : undefined} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="avancia-projects">
-                  <img src={project.image} alt="" loading="lazy" decoding="async" />
+                  <img src={project.image} alt="" loading="lazy" decoding="async" draggable="false" />
                   <span>{project.title}</span>
                 </button>
               ))}
@@ -76,7 +75,10 @@ const projectAddress = (href: string) => {
 </section>
 
 <style>
-  .project-section { container-type: inline-size; }
+  .project-section { container-type: inline-size; padding-block: clamp(1.1rem, 2.8vh, 2.4rem); scroll-margin-top: 5rem; }
+  .project-stage { margin-top: clamp(.65rem, 1.6vh, 1.15rem); }
+  .project-picker { cursor: grab; }
+  .project-picker[data-dragging], .project-picker[data-dragging] .project-thumb { cursor: grabbing; user-select: none; }
   .project-container { width: min(calc(100% - 2 * clamp(1rem, 3vw, 2rem)), 80rem); margin-inline: auto; }
   .project-slide[hidden] { display: none; }
   .project-navigation { display: flex; align-items: center; gap: .6rem; }
@@ -119,7 +121,7 @@ const projectAddress = (href: string) => {
   .project-media { display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; padding: clamp(.8rem, 2vw, 1.6rem); }
   .project-media img { width: 100%; height: 100%; min-height: 0; object-fit: contain; transition: transform .32s ease-out; }
   .project-slide:hover .project-media img, .project-slide:focus-within .project-media img { transform: scale(1.025); }
-  .control-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-block: .8rem 1rem; }
+  .control-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-block: .4rem .55rem; }
   .project-position { color: #495b75; font-weight: 700; font-variant-numeric: tabular-nums; }
   .rotation-toggle { min-height: 2.75rem; border: 1px solid #c6dafa; border-radius: .55rem; color: #0754d1; background: #f6faff; padding: .45rem .8rem; font-weight: 700; cursor: pointer; }
   .rotation-toggle:hover { background: #e9f2ff; }
@@ -132,8 +134,17 @@ const projectAddress = (href: string) => {
     cursor: pointer; transition: border-color .2s, background .2s;
   }
   .project-thumb:hover, .project-thumb[aria-pressed="true"] { border-color: #2971ed; background: #e9f2ff; }
-  .project-thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+  .project-thumb img { width: 100%; height: clamp(4.75rem, 11.5vh, 7.25rem); object-fit: contain; }
   .project-thumb:focus-visible, .rotation-toggle:focus-visible, .project-link:focus-visible { outline: 2px solid #0754d1; outline-offset: 3px; }
+  @media (min-width: 768px) {
+    .project-slide { min-height: 0; }
+    .project-copy { padding: 1.25rem clamp(1.25rem, 2.4vw, 2.5rem); }
+    .project-copy h3 { font-size: clamp(1.65rem, 2.7vw, 2.75rem); }
+    .project-copy p { margin-top: .7rem; }
+    .project-media { height: clamp(10rem, 25vh, 20.5rem); aspect-ratio: auto; padding: .9rem; }
+    .gallery-caption { margin-bottom: .35rem; line-height: 1.45; }
+    .gallery-controls:not([hidden]) { padding-bottom: .65rem; }
+  }
   @media (max-width: 767px) {
     .project-slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; min-height: 0; }
   }
@@ -191,6 +202,71 @@ const projectAddress = (href: string) => {
         photoPosition.textContent = `Foto ${photoIndex + 1} de ${photos.length}`;
       });
     }
+
+    const track = picker.querySelector('.marquee-track');
+    let pointerId: number | null = null;
+    let startX = 0;
+    let startTime = 0;
+    let dragging = false;
+    let ignoreClick = false;
+
+    picker.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      const animation = track?.getAnimations()[0];
+      if (!animation || typeof animation.currentTime !== 'number') return;
+      ignoreClick = false;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startTime = animation.currentTime;
+    });
+
+    picker.addEventListener('pointermove', event => {
+      if (event.pointerId !== pointerId || !track) return;
+      if (!(event.buttons & 1)) {
+        pointerId = null;
+        dragging = false;
+        picker.removeAttribute('data-dragging');
+        return;
+      }
+      const delta = event.clientX - startX;
+      if (!dragging && Math.abs(delta) < 6) return;
+      if (!dragging) {
+        dragging = true;
+        picker.setAttribute('data-dragging', '');
+        picker.setPointerCapture(event.pointerId);
+      }
+      const animation = track.getAnimations()[0];
+      const duration = animation?.effect?.getComputedTiming().duration;
+      if (!animation || typeof duration !== 'number' || !duration || !track.scrollWidth) return;
+      const time = startTime - (delta * duration) / (track.scrollWidth / 2);
+      animation.currentTime = ((time % duration) + duration) % duration;
+    });
+
+    function endDrag(event: PointerEvent) {
+      if (event.pointerId !== pointerId) return;
+      pointerId = null;
+      ignoreClick = dragging;
+      dragging = false;
+      picker!.removeAttribute('data-dragging');
+    }
+    picker.addEventListener('pointerup', endDrag);
+    picker.addEventListener('pointercancel', endDrag);
+    picker.addEventListener('click', event => {
+      if (!ignoreClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      ignoreClick = false;
+    }, true);
+    picker.addEventListener('focusin', event => {
+      if (!(event.target instanceof HTMLElement) || !event.target.matches(':focus-visible')) return;
+      picker.setAttribute('data-manual', '');
+      event.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+    picker.addEventListener('focusout', event => {
+      if (event.relatedTarget instanceof Node && picker.contains(event.relatedTarget)) return;
+      picker.removeAttribute('data-manual');
+      picker.scrollLeft = 0;
+    });
 
     showProject(0, false);
     controls.hidden = false;
