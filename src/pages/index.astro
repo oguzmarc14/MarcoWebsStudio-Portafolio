@@ -20,30 +20,4 @@ import Footer from '../components/ui/Footer.astro';
     <CTA />
   </main>
   <Footer />
-</Layout><script>
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-marquee-toggle]')) {
-    const rail = document.getElementById(button.getAttribute('aria-controls') ?? '');
-    if (!rail) continue;
-    const pauseLabel = button.textContent?.trim() ?? 'Pausar';
-    const resumeLabel = pauseLabel.replace('Pausar', 'Reanudar');
-    button.hidden = false;
-
-    button.addEventListener('click', () => {
-      const paused = rail.hasAttribute('data-paused');
-      if (paused) {
-        rail.removeAttribute('data-manual');
-        rail.scrollLeft = 0;
-      }
-      rail.toggleAttribute('data-paused', !paused);
-      button.textContent = paused ? pauseLabel : resumeLabel;
-    });
-
-    rail.addEventListener('focusin', event => {
-      if (!(event.target instanceof HTMLElement) || !event.target.matches(':focus-visible')) return;
-      rail.setAttribute('data-paused', '');
-      rail.setAttribute('data-manual', '');
-      button.textContent = resumeLabel;
-      event.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    });
-  }
-</script>
+</Layout>
