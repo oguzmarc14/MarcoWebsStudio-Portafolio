@@ -36,7 +36,8 @@ interface PortfolioProject {
 	alt: string;
 	href: string;
 	status?: string;
-	photos: { image: string; alt: string }[];
+	caption?: string;
+	photos: { image: string; alt: string; caption?: string }[];
 	badges: string[];
 }
 
@@ -73,13 +74,20 @@ export const projectItems: PortfolioProject[] = [
 		badges: ['Inmobiliaria', 'Ventas', 'Responsive'],
 	},
 	{
-		title: 'Salón Diego´s',
+		title: "Salón Diego’s",
 		description: 'Sitio para un salón de eventos que muestra el espacio en una galería y reúne en un solo lugar la información para planear una celebración. Los accesos de contacto permiten consultar disponibilidad y solicitar una cotización para una fecha.',
-		image: '/salondiegos.webp',
-		alt: 'Proyecto de salón de eventos',
+		image: '/proyectos/diego-inicio.webp',
+		alt: "Portada del sitio con una vista panorámica del salón",
+		caption: "Portada. Una vista del salón ya montado presenta el espacio y ofrece dos accesos directos: consultar una fecha o explorar los paquetes.",
 		href: 'https://salon-diegos.vercel.app/',
 		photos: [
-			{ image: '/proyectos/diego-sitio.webp', alt: 'Portada del Salón Diego’s con sus enlaces de reservas y paquetes' },
+			{ image: '/proyectos/diego-salon.webp', alt: "Presentación del salón con la pista de baile iluminada", caption: "El salón. La fotografía muestra la pista de baile, la iluminación y la distribución de las mesas para que el visitante pueda imaginar el espacio durante su evento." },
+			{ image: '/proyectos/diego-eventos.webp', alt: "Tarjetas para bodas, XV años y graduaciones", caption: "Tipos de eventos. Bodas, XV años y graduaciones tienen tarjetas propias, cada una con un enlace para solicitar una cotización según la ocasión." },
+			{ image: '/proyectos/diego-paquetes.webp', alt: "Comparación de los paquetes Esencial, Celebración y Todo Incluido", caption: "Paquetes. La comparación muestra qué incluye cada opción, desde renta y mobiliario hasta decoración, alimentos o coordinación, según el paquete elegido." },
+			{ image: '/proyectos/diego-cotizacion.webp', alt: "Formulario para solicitar disponibilidad por WhatsApp", caption: "Solicitud de cotización. El formulario reúne el tipo de evento, la fecha, el número de invitados y el paquete de interés para iniciar la consulta por WhatsApp." },
+			{ image: '/proyectos/diego-galeria.webp', alt: "Galería de montajes, pasteles y decoración floral", caption: "Galería por categorías. Los filtros permiten explorar fotos de bodas, XV años, decoraciones e instalaciones para comparar distintos montajes." },
+			{ image: '/proyectos/diego-detalle.webp', alt: "Detalle floral resaltado en la galería", caption: "Detalle de la galería. Al pasar el cursor sobre una foto aparece su título y un icono de ampliación para que el visitante pueda explorar el montaje." },
+			{ image: '/proyectos/diego-ubicacion.webp', alt: "Mapa del salón en Encarnación de Díaz y opciones para llegar", caption: "Ubicación y visitas. El mapa sitúa el salón en Encarnación de Díaz, Jalisco. Los botones permiten abrir la ruta en Waze o solicitar una visita." },
 		],
 		badges: ['Eventos', 'Reservas', 'Galería'],
 	},

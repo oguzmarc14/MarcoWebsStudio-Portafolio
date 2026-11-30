@@ -29,10 +29,11 @@ const projectAddress = (href: string) => {
           </div>
           <div class="project-gallery" data-project-gallery role="group" aria-label={`Fotos de ${project.title}`}>
             <div class="project-media" id={`project-photos-${index}`} aria-live="polite">
-              {[{ image: project.image, alt: project.alt }, ...project.photos].map((photo, photoIndex) => (
-                <img data-gallery-photo src={photo.image} alt={photo.alt} loading="lazy" decoding="async" hidden={photoIndex !== 0} />
+              {[{ image: project.image, alt: project.alt, caption: project.caption }, ...project.photos].map((photo, photoIndex) => (
+                <img data-gallery-photo data-photo-caption={photo.caption} src={photo.image} alt={photo.alt} loading="lazy" decoding="async" hidden={photoIndex !== 0} />
               ))}
             </div>
+            <p class="gallery-caption" data-gallery-caption aria-live="polite" hidden={!project.caption}>{project.caption}</p>
             {project.photos.length > 0 && (
               <div class="gallery-controls" data-gallery-controls hidden>
                 <button type="button" data-photo-step="-1" aria-label="Foto anterior" aria-controls={`project-photos-${index}`}><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
@@ -97,6 +98,7 @@ const projectAddress = (href: string) => {
   .project-status { color: #974202; }
   .project-gallery { min-width: 0; }
   .project-media img[hidden] { display: none; }
+  .gallery-caption { margin: 0 auto 1rem; padding-inline: 1.25rem; max-width: 70ch; color: #495b75; text-align: center; font-size: .9rem; line-height: 1.55; }
   .gallery-controls:not([hidden]) {
     display: flex; justify-content: center; align-items: center; gap: 1rem;
     padding: 0 1rem 1rem; color: #495b75; font-weight: 700; font-size: .875rem;
@@ -188,6 +190,7 @@ const projectAddress = (href: string) => {
       const photos = [...gallery.querySelectorAll<HTMLImageElement>('[data-gallery-photo]')];
       const galleryControls = gallery.querySelector<HTMLElement>('[data-gallery-controls]');
       const photoPosition = galleryControls?.querySelector('[data-photo-position]');
+      const caption = gallery.querySelector<HTMLElement>('[data-gallery-caption]');
       if (!galleryControls || !photoPosition || photos.length < 2) continue;
 
       let photoIndex = 0;
@@ -199,6 +202,11 @@ const projectAddress = (href: string) => {
         photos[photoIndex].hidden = true;
         photoIndex = (photoIndex + Number(button.dataset.photoStep) + photos.length) % photos.length;
         photos[photoIndex].hidden = false;
+        if (caption) {
+          const description = photos[photoIndex].dataset.photoCaption ?? '';
+          caption.textContent = description;
+          caption.hidden = !description;
+        }
         photoPosition.textContent = `Foto ${photoIndex + 1} de ${photos.length}`;
       });
     }
