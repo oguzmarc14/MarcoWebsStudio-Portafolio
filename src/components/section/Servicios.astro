@@ -38,10 +38,10 @@ const metrics = [
         </article>
       ))}
     </div>
-    <dl class="metrics mt-9 grid grid-cols-2 overflow-hidden rounded-2xl sm:grid-cols-4">
+    <dl class="metrics mt-10 grid grid-cols-2 gap-x-5 gap-y-7 sm:mt-14 sm:grid-cols-4">
       {metrics.map(metric => (
         <div class="metric">
-          <dt class="text-sm text-blue-100">{metric.label}</dt>
+          <dt class="text-sm">{metric.label}</dt>
           <dd class="metric-value text-3xl font-bold sm:text-4xl" aria-label={metric.value}>
             <span aria-hidden="true" data-count={metric.count} data-prefix={metric.prefix} data-suffix={metric.suffix}>{metric.value}</span>
           </dd>
@@ -111,11 +111,10 @@ const metrics = [
     50% { box-shadow: 0 0 1rem #075ee88a; transform: scale(1.12); }
     100% { border-color: #075ee8; background: #e0eeff; }
   }
-  .metrics { background: #2456ad; color: white; }
+  .metrics { color: #2456ad; }
   .metric {
     display: flex; flex-direction: column-reverse; justify-content: center; gap: .35rem;
-    padding: 1.3rem .65rem; text-align: center;
-    box-shadow: inset -1px -1px #dae9ff26;
+    padding-inline: .5rem; text-align: center;
   }
   .metric-value { font-variant-numeric: tabular-nums; }
   .metrics[data-entered] .metric-value { animation: metric-enter .45s ease-out both; }

@@ -72,7 +72,7 @@ const projectAddress = (href: string) => {
   .project-stage { margin-top: clamp(.65rem, 1.6vh, 1.15rem); }
   .project-picker { cursor: grab; }
   .project-picker[data-dragging], .project-picker[data-dragging] .project-thumb { cursor: grabbing; user-select: none; }
-  .project-container { width: min(calc(100% - 2 * clamp(1rem, 3vw, 2rem)), 88rem); margin-inline: auto; }
+  .project-container { width: min(calc(100% - 2 * clamp(1rem, 3vw, 2rem)), 98rem); margin-inline: auto; }
   .project-slide[hidden] { display: none; }
   .project-slide {
     display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: center; grid-template-rows: auto 1fr;
@@ -132,6 +132,9 @@ const projectAddress = (href: string) => {
     .project-media { height: clamp(11rem, 29vh, 23rem); aspect-ratio: auto; padding: .9rem; }
     .gallery-caption { margin-bottom: .35rem; line-height: 1.45; }
     .gallery-controls:not([hidden]) { padding-bottom: .65rem; }
+  }
+  @media (min-width: 1200px) and (min-height: 850px) {
+    .project-media { height: clamp(17rem, 34vh, 26rem); }
   }
   @media (max-width: 767px) {
     .project-slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; min-height: 0; }
