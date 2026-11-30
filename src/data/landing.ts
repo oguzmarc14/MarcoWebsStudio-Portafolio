@@ -48,6 +48,13 @@ export const projectItems: PortfolioProject[] = [
 		alt: 'Panel de pacientes de NutriA con datos anonimizados',
 		href: 'https://nutri-a-six.vercel.app/',
 		photos: [
+			{ image: '/proyectos/nutria-resumen.webp', alt: 'Resumen de la clínica con indicadores ocultos' },
+			{ image: '/proyectos/nutria-mediciones.webp', alt: 'Comparación de mediciones con valores ocultos' },
+			{ image: '/proyectos/nutria-calculo.webp', alt: 'Herramienta de cálculo nutricional con resultados ocultos' },
+			{ image: '/proyectos/nutria-seguimiento.webp', alt: 'Seguimiento de comidas con datos del paciente ocultos' },
+			{ image: '/proyectos/nutria-plan.webp', alt: 'Editor de planes alimenticios con datos ocultos' },
+			{ image: '/proyectos/nutria-citas.webp', alt: 'Calendario de citas con datos de las consultas ocultos' },
+			{ image: '/proyectos/nutria-horarios.webp', alt: 'Configuración de horarios y días no laborables' },
 			{ image: '/proyectos/nutria-acceso.webp', alt: 'Página pública de NutriA' },
 		],
 		badges: ['React', 'Node.js', 'MongoDB'],
