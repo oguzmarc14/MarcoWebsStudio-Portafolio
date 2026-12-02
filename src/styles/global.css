@@ -8,7 +8,7 @@
 .light-card{border:1px solid #eaf0f8;border-radius:1.25rem;background:#fff;box-shadow:0 12px 35px rgba(15,45,90,.06);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}.light-card:hover{transform:translateY(-5px);border-color:#cfe1ff;box-shadow:0 18px 44px rgba(15,70,150,.11)}
 .nav-scrolled{border-color:#eef2f7!important;box-shadow:0 8px 30px rgba(15,45,90,.06)}
 .avancia-mark{position:relative;display:block;filter:drop-shadow(0 10px 16px rgba(0,112,240,.15))}.avancia-mark:before,.avancia-mark:after{content:"";position:absolute;bottom:0;clip-path:polygon(50% 0,100% 100%,72% 100%,50% 55%,25% 100%,0 100%)}.avancia-mark:before{inset:0;background:linear-gradient(145deg,#0055e8 5%,#008df8 48%,#05d1df)}.avancia-mark:after{inset:18% 28% 0 4%;background:linear-gradient(145deg,#062e9b,#0068ee);clip-path:polygon(66% 0,100% 100%,70% 100%,53% 53%,18% 100%,0 100%)}
-.avancia-mark-sm{width:34px;height:34px}.avancia-mark-hero{width:360px;height:440px}.avancia-mark-cta{position:absolute;right:0;top:0;width:180px;height:190px}
+.avancia-mark-hero{width:360px;height:440px}
 @media(max-width:640px){[data-reveal]{transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-reveal]{opacity:1;transform:none;transition:none}.blue-button,.outline-button,.light-card{transition:none}}
 .hero-wash{background:radial-gradient(circle at 60% 35%,rgba(219,238,255,.82),rgba(244,249,255,.68) 42%,rgba(255,255,255,0) 75%)}
