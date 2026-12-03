@@ -20,11 +20,11 @@ const pillars=[
         Somos de {businessLocation}.
       </p>
       <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-        <a href={whatsappUrl} class="blue-button inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 font-semibold"><i class="fa-brands fa-whatsapp"></i> Hablemos de tu proyecto <i class="fa-solid fa-arrow-right text-xs"></i></a>
+        <a href={whatsappUrl} class="blue-button button-spotlight button-spotlight-hero inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 font-semibold"><i class="fa-brands fa-whatsapp"></i> Hablemos de tu proyecto <i class="fa-solid fa-arrow-right text-xs"></i></a>
         <a href="#proyectos" class="outline-button inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 font-semibold">Ver proyectos <i class="fa-solid fa-arrow-right text-xs"></i></a>
       </div>
       <div class="mt-12 grid max-w-2xl grid-cols-1 gap-5 sm:grid-cols-3">
-        {pillars.map(p => <div class="border-l border-slate-200 pl-4 first:border-l-0 first:pl-0">
+        {pillars.map(p => <div class="interactive-card hero-pillar border-l border-slate-200 pl-4 first:border-l-0 first:pl-0">
           <i class={`fa-solid ${p[0]} mb-3 text-xl text-blue-600`}></i>
           <h3 class="text-sm font-bold text-[#071a3d]">{p[1]}</h3>
           <p class="mt-1 text-xs leading-5 text-slate-500">{p[2]}</p>

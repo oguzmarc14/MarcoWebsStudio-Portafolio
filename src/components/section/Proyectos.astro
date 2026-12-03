@@ -13,7 +13,7 @@ const projectAddress = (href: string) => {
 
     <div class="project-stage" id="avancia-projects" data-project-stage role="region" aria-label="Proyecto seleccionado">
       {projects.map((project, index) => (
-        <article class="project-slide" data-project-slide>
+        <article class="project-slide interactive-card card-steady" data-project-slide>
           <div class="project-address">
             <i class="fa-solid fa-terminal" aria-hidden="true"></i>
             {project.href
@@ -53,7 +53,7 @@ const projectAddress = (href: string) => {
           {[false, true].map(copy => (
             <div class="marquee-group" aria-hidden={copy ? 'true' : undefined} data-marquee-copy={copy ? '' : undefined}>
               {projects.map((project, index) => (
-                <button type="button" class="project-thumb" data-project-thumb={index}
+                <button type="button" class="project-thumb interactive-card card-steady" data-project-thumb={index}
                   tabindex={copy ? -1 : undefined} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls="avancia-projects">
                   <img src={project.image} alt="" loading="lazy" decoding="async" draggable="false" />
                   <span>{project.title}</span>

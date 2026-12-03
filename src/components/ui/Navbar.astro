@@ -1,8 +1,8 @@
 ---
 import { navLinks, whatsappUrl } from '../../data/landing';
 ---
-<nav id="main-navbar" class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-white/90 backdrop-blur-xl transition-all">
-  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+<nav id="main-navbar" class="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-white/90 backdrop-blur-xl">
+  <div class="navbar-inner mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
     <a href="#home" aria-label="Avancia, inicio" class="shrink-0">
       <img src="/logo.png" width="2170" height="725" alt="" class="h-auto w-40 sm:w-48" />
     </a>
@@ -11,12 +11,30 @@ import { navLinks, whatsappUrl } from '../../data/landing';
         <a href={item.href} class="section-link" aria-current={index === 0 ? 'location' : undefined}>{item.label}</a>
       ))}
     </div>
-    <a href={whatsappUrl} aria-label="Hablemos por WhatsApp" class="blue-button inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
+    <a href={whatsappUrl} aria-label="Hablemos por WhatsApp" class="blue-button button-spotlight inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
       <i class="fa-brands fa-whatsapp"></i><span class="hidden sm:inline">Hablemos</span>
     </a>
   </div>
 </nav>
 <style>
+  #main-navbar {
+    transition: background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+  }
+
+  .navbar-inner {
+    transition: height 260ms cubic-bezier(.2, .7, .3, 1);
+  }
+
+  #main-navbar[data-past-hero] {
+    background-color: rgb(255 255 255 / .97);
+    border-color: #dbeafe;
+    box-shadow: 0 10px 26px rgb(11 31 77 / .10);
+  }
+
+  #main-navbar[data-past-hero] .navbar-inner {
+    height: 4rem;
+  }
+
   .section-link {
     position: relative;
     border-radius: .75rem;
@@ -58,7 +76,7 @@ import { navLinks, whatsappUrl } from '../../data/landing';
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .section-link, .section-link::after { transition: none; }
+    #main-navbar, .navbar-inner, .section-link, .section-link::after { transition: none; }
   }
 </style>
 
@@ -66,6 +84,7 @@ import { navLinks, whatsappUrl } from '../../data/landing';
   const navbar = document.getElementById('main-navbar');
 
   if (navbar) {
+    const hero = document.getElementById('home');
     const sections = Array.from(navbar.querySelectorAll<HTMLAnchorElement>('.section-link')).flatMap((link) => {
       const section = document.getElementById(link.hash.slice(1));
       return section ? [{ link, section }] : [];
@@ -74,6 +93,8 @@ import { navLinks, whatsappUrl } from '../../data/landing';
 
     const update = () => {
       pendingFrame = 0;
+      navbar.classList.toggle('nav-scrolled', window.scrollY > 30);
+      navbar.toggleAttribute('data-past-hero', !!hero && hero.getBoundingClientRect().bottom <= 0);
       const activationLine = navbar.getBoundingClientRect().bottom + 24;
       const viewport = document.documentElement;
       const atBottom = window.scrollY > 0 && window.scrollY + viewport.clientHeight >= viewport.scrollHeight - 2;
@@ -95,7 +116,9 @@ import { navLinks, whatsappUrl } from '../../data/landing';
     window.addEventListener('resize', schedule);
     window.addEventListener('hashchange', schedule);
     window.addEventListener('pageshow', schedule);
-    new ResizeObserver(schedule).observe(document.body);
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    observer.observe(navbar);
     update();
   }
 </script>

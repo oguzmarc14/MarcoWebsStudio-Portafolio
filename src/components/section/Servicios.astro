@@ -20,8 +20,8 @@ const metrics = [
       <p class="mt-4 text-slate-600">Convertimos procesos, ideas y oportunidades en soluciones que impulsan el avance de tu empresa.</p>
     </div>
     <div class="mt-12 grid gap-5 md:grid-cols-2">
-      {services.map(service => (
-        <article class="solution">
+      {services.map((service, index) => (
+        <article class="solution interactive-card" data-reveal style={`--reveal-delay: ${(index % 2) * 80}ms;`}>
           <div>
             <div class="solution-icon" aria-hidden="true"><i class={`fa-solid ${service.icon}`}></i></div>
             <h3 class="mt-4 text-xl font-bold text-[#071a3d]">{service.title}</h3>
@@ -40,7 +40,7 @@ const metrics = [
     </div>
     <dl class="metrics mt-10 grid grid-cols-2 gap-x-5 gap-y-7 sm:mt-14 sm:grid-cols-4">
       {metrics.map(metric => (
-        <div class="metric">
+        <div class="metric interactive-card card-steady">
           <dt class="text-sm">{metric.label}</dt>
           <dd class="metric-value text-3xl font-bold sm:text-4xl" aria-label={metric.value}>
             <span aria-hidden="true" data-count={metric.count} data-prefix={metric.prefix} data-suffix={metric.suffix}>{metric.value}</span>
@@ -67,7 +67,6 @@ const metrics = [
   .solution:hover, .solution:focus-within {
     border-color: #2971ed;
     box-shadow: 0 12px 28px #075ee81c;
-    transform: translateY(-3px);
   }
   .solution-icon {
     display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
