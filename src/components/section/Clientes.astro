@@ -9,10 +9,10 @@ const logos = [
 ];
 ---
 <section class="client-section py-16 sm:py-20" aria-labelledby="client-heading">
-  <div class="client-heading">
+  <div class="client-heading" data-reveal="heading">
     <h2 id="client-heading" class="text-center text-3xl font-bold text-[#071a3d] sm:text-5xl">Empresas que ya <span class="text-gradient-blue">confiaron en nosotros</span></h2>
   </div>
-  <div class="marquee client-marquee" id="avancia-clients">
+  <div data-reveal="panel" class="marquee client-marquee" id="avancia-clients">
     <div class="marquee-track">
       {[false, true].map(copy => (
         <ul class="marquee-group" aria-hidden={copy ? 'true' : undefined} data-marquee-copy={copy ? '' : undefined}>

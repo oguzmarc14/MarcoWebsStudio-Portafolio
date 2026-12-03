@@ -9,9 +9,9 @@ const projectAddress = (href: string) => {
 ---
 <section id="proyectos" class="project-section bg-white" aria-labelledby="project-heading">
   <div class="project-container" data-project-carousel>
-    <h2 id="project-heading" class="text-center text-3xl font-bold text-[#071a3d] sm:text-5xl">Proyectos <span class="text-gradient-blue">seleccionados</span></h2>
+    <h2 data-reveal="heading" id="project-heading" class="text-center text-3xl font-bold text-[#071a3d] sm:text-5xl">Proyectos <span class="text-gradient-blue">seleccionados</span></h2>
 
-    <div class="project-stage" id="avancia-projects" data-project-stage role="region" aria-label="Proyecto seleccionado">
+    <div data-reveal="panel" class="project-stage" id="avancia-projects" data-project-stage role="region" aria-label="Proyecto seleccionado">
       {projects.map((project, index) => (
         <article class="project-slide interactive-card card-steady" data-project-slide>
           <div class="project-address">
