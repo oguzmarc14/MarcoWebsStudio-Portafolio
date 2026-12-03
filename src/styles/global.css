@@ -41,3 +41,5 @@
 }
 
 html { scrollbar-color: #075ee8 #edf4ff; }
+
+:is(#servicios, #proyectos, #proceso, #contacto) { scroll-margin-top: 5rem; }

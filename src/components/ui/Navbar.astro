@@ -7,10 +7,95 @@ import { navLinks, whatsappUrl } from '../../data/landing';
       <img src="/logo.png" width="2170" height="725" alt="" class="h-auto w-40 sm:w-48" />
     </a>
     <div class="hidden items-center gap-7 md:flex">
-      {navLinks.map((item,index) => <a href={item.href} class={`relative text-sm font-medium transition hover:text-blue-600 ${index===0?'text-[#071a3d] after:absolute after:-bottom-3 after:left-0 after:h-[2px] after:w-full after:bg-blue-500':'text-slate-600'}`}>{item.label}</a>)}
+      {navLinks.map((item, index) => (
+        <a href={item.href} class="section-link" aria-current={index === 0 ? 'location' : undefined}>{item.label}</a>
+      ))}
     </div>
     <a href={whatsappUrl} aria-label="Hablemos por WhatsApp" class="blue-button inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
       <i class="fa-brands fa-whatsapp"></i><span class="hidden sm:inline">Hablemos</span>
     </a>
   </div>
 </nav>
+<style>
+  .section-link {
+    position: relative;
+    border-radius: .75rem;
+    padding: .55rem .7rem;
+    color: #475569;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    transition: color 180ms ease, background-color 180ms ease;
+  }
+
+  .section-link::after {
+    position: absolute;
+    right: .7rem;
+    bottom: .17rem;
+    left: .7rem;
+    height: 2px;
+    border-radius: 1rem;
+    background: linear-gradient(90deg, #0066ff, #00b9e5);
+    content: "";
+    opacity: 0;
+    transform: scaleX(.3);
+    transition: opacity 180ms ease, transform 220ms ease;
+  }
+
+  .section-link:is(:hover, :focus-visible, [aria-current="location"]) {
+    color: #075cdf;
+    background-color: #eaf3ff;
+  }
+
+  .section-link:is(:hover, :focus-visible, [aria-current="location"])::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .section-link:focus-visible {
+    outline: 2px solid #0066ff;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .section-link, .section-link::after { transition: none; }
+  }
+</style>
+
+<script>
+  const navbar = document.getElementById('main-navbar');
+
+  if (navbar) {
+    const sections = Array.from(navbar.querySelectorAll<HTMLAnchorElement>('.section-link')).flatMap((link) => {
+      const section = document.getElementById(link.hash.slice(1));
+      return section ? [{ link, section }] : [];
+    });
+    let pendingFrame = 0;
+
+    const update = () => {
+      pendingFrame = 0;
+      const activationLine = navbar.getBoundingClientRect().bottom + 24;
+      const viewport = document.documentElement;
+      const atBottom = window.scrollY > 0 && window.scrollY + viewport.clientHeight >= viewport.scrollHeight - 2;
+      const active = atBottom
+        ? sections.at(-1)
+        : sections.filter(({ section }) => section.getBoundingClientRect().top <= activationLine).at(-1) ?? sections[0];
+
+      for (const entry of sections) {
+        if (entry === active) entry.link.setAttribute('aria-current', 'location');
+        else entry.link.removeAttribute('aria-current');
+      }
+    };
+
+    const schedule = () => {
+      if (!pendingFrame) pendingFrame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
+    window.addEventListener('pageshow', schedule);
+    new ResizeObserver(schedule).observe(document.body);
+    update();
+  }
+</script>
