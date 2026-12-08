@@ -140,6 +140,20 @@ export const projectItems: PortfolioProject[] = [
 		],
 		badges: ['Catálogo', 'Panel de gestión'],
 	},
+	{
+		"title": "FAROHUE — Joyería",
+		"description": "Tienda online de joyería diseñada para presentar sus colecciones y facilitar la consulta de productos desde el celular. Conoce la experiencia de compra visitando el sitio.",
+		"image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22960%22%20height%3D%22600%22%20viewBox%3D%220%200%20960%20600%22%3E%3Crect%20width%3D%22960%22%20height%3D%22600%22%20rx%3D%2224%22%20fill%3D%22%23f5f1eb%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238b7356%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M480%20140l42%2040-42%2052-42-52zM438%20180h84M459%20180l21%2052%2021-52%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22480%22%20y%3D%22310%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2265%22%20letter-spacing%3D%229%22%20fill%3D%22%2330291f%22%3EFAROHUE%3C%2Ftext%3E%3Ctext%20x%3D%22480%22%20y%3D%22366%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2223%22%20letter-spacing%3D%224%22%20fill%3D%22%2375634e%22%3ETIENDA%20ONLINE%20DE%20JOYER%C3%8DA%3C%2Ftext%3E%3Ctext%20x%3D%22480%22%20y%3D%22430%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2216%22%20fill%3D%22%2375634e%22%3EVista%20gr%C3%A1fica%20del%20proyecto%3C%2Ftext%3E%3C%2Fsvg%3E",
+		"alt": "Tarjeta gráfica de presentación del proyecto FAROHUE, no es una captura del sitio",
+		"caption": "Visita FAROHUE para explorar la tienda online de joyería.",
+		"href": "https://joyeria-farohue.vercel.app/",
+		"photos": [],
+		"badges": [
+			"Comercio electrónico",
+			"Joyería",
+			"Responsive"
+		]
+	},
 ];
 
 export const processSteps = [
