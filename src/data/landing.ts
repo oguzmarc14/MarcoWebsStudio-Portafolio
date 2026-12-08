@@ -30,6 +30,7 @@ export const serviceItems = [
 ];
 
 interface PortfolioProject {
+	id: string;
 	title: string;
 	description: string;
 	image: string;
@@ -43,6 +44,7 @@ interface PortfolioProject {
 
 export const projectItems: PortfolioProject[] = [
 	{
+		id: 'nutria',
 		title: 'NutriA',
 		description: 'NutriA reúne el expediente clínico, las mediciones, los planes alimenticios y las citas en un mismo espacio de trabajo. Desde el panel de pacientes, el equipo puede consultar los avisos pendientes, revisar el seguimiento y continuar la atención de cada persona.',
 		image: '/proyectos/nutria-portada.webp',
@@ -63,6 +65,7 @@ export const projectItems: PortfolioProject[] = [
 		badges: ['React', 'Node.js', 'MongoDB'],
 	},
 	{
+		id: 'agencia-de-terrenos',
 		title: 'Agencia de terrenos',
 		description: 'Portafolio inmobiliario para presentar terrenos y propiedades en venta. El visitante puede filtrar el catálogo por tipo de propiedad, ubicar los inmuebles en un mapa interactivo y solicitar una cita con la agencia por WhatsApp.',
 		image: '/proyectos/noe-inicio.webp',
@@ -77,6 +80,7 @@ export const projectItems: PortfolioProject[] = [
 		badges: ['Inmobiliaria', 'Ventas', 'Responsive'],
 	},
 	{
+		id: 'nutriologa-alondra',
 		title: 'Nutrióloga Alondra',
 		description: 'Sitio profesional para la nutrióloga Alondra Aldana. Presenta su consulta y su enfoque de atención en Encarnación de Díaz, Jalisco, con una vía directa para que las personas puedan solicitar una cita desde el celular.',
 		image: '/proyectos/alondra-portada.webp',
@@ -93,6 +97,7 @@ export const projectItems: PortfolioProject[] = [
 		badges: ['Salud', 'Branding', 'Citas'],
 	},
 	{
+		id: 'agrosutti',
 		title: 'AgroSutti Queso',
 		description: 'Catálogo digital para AgroSutti, una marca de quesos. Las fotografías y las fichas de producto ayudan a conocer su oferta, y los enlaces de contacto facilitan preguntar por presentaciones, disponibilidad o pedidos.',
 		image: '/proyectos/agrosutti-portada.webp',
@@ -109,6 +114,7 @@ export const projectItems: PortfolioProject[] = [
 		badges: ['Comida', 'Quesos', 'Catalogo'],
 	},
 	{
+		id: 'venta-de-baterias',
 		title: 'Venta de baterías',
 		description: 'Catálogo web de baterías industriales para que los clientes puedan explorar la oferta antes de comprar. La navegación organiza los productos y el acceso a WhatsApp permite consultar qué batería se ajusta a sus necesidades.',
 		image: '/proyectos/gibs-portada.webp',
@@ -125,6 +131,7 @@ export const projectItems: PortfolioProject[] = [
 		badges: ['Catálogo', 'WhatsApp', 'Conversión'],
 	},
 	{
+		id: 'la-providencia',
 		title: 'Mármoles y Granitos La Providencia',
 		description: 'Catálogo público de cubiertas, acabados y accesorios, organizado por tipo de producto para facilitar la consulta. El proyecto también incluye un panel interno para dar seguimiento a trabajos por etapa, coordinar al personal y consultar los indicadores del taller.',
 		image: '/proyectos/providencia-portada.webp',
@@ -142,6 +149,7 @@ export const projectItems: PortfolioProject[] = [
 		badges: ['Catálogo', 'Panel de gestión'],
 	},
 	{
+		"id": "farohue",
 		"title": "FAROHUE — Joyería",
 		"description": "Tienda online de joyería diseñada para presentar sus colecciones y facilitar la consulta de productos desde el celular. Conoce la experiencia de compra visitando el sitio.",
 		"image": "/proyectos/farohue-portada.webp",

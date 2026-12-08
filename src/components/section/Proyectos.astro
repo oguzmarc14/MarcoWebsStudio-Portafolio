@@ -13,7 +13,7 @@ const projectAddress = (href: string) => {
 
     <div data-reveal="panel" class="project-stage" id="avancia-projects" data-project-stage role="region" aria-label="Proyecto seleccionado">
       {projects.map((project, index) => (
-        <article class="project-slide interactive-card card-steady" data-project-slide>
+        <article id={`proyecto-${project.id}`} class="project-slide interactive-card card-steady" data-project-slide>
           <div class="project-address">
             <i class="fa-solid fa-terminal" aria-hidden="true"></i>
             {project.href
@@ -261,8 +261,25 @@ const projectAddress = (href: string) => {
       picker.scrollLeft = 0;
     });
 
-    showProject(0, false);
+    function selectLinkedProject(announce: boolean) {
+      const index = slides.findIndex(slide => `#${slide.id}` === window.location.hash);
+      showProject(Math.max(index, 0), announce);
+      if (index >= 0) {
+        requestAnimationFrame(() => stage?.closest('section')?.scrollIntoView());
+      }
+    }
+
     controls.hidden = false;
-    thumbs.forEach(thumb => thumb.addEventListener('click', () => showProject(Number(thumb.dataset.projectThumb))));
+    selectLinkedProject(false);
+    window.addEventListener('hashchange', () => {
+      if (!window.location.hash || window.location.hash === '#proyectos' || window.location.hash.startsWith('#proyecto-')) {
+        selectLinkedProject(true);
+      }
+    });
+    thumbs.forEach(thumb => thumb.addEventListener('click', () => {
+      const index = Number(thumb.dataset.projectThumb);
+      showProject(index);
+      history.replaceState(history.state, '', `#${slides[index].id}`);
+    }));
   }
 </script>
