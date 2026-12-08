@@ -45,11 +45,12 @@ export const projectItems: PortfolioProject[] = [
 	{
 		title: 'NutriA',
 		description: 'NutriA reúne el expediente clínico, las mediciones, los planes alimenticios y las citas en un mismo espacio de trabajo. Desde el panel de pacientes, el equipo puede consultar los avisos pendientes, revisar el seguimiento y continuar la atención de cada persona.',
-		image: '/nutria.webp',
-		alt: 'Panel de pacientes de NutriA con datos anonimizados',
-		caption: "Panel de pacientes. Las fichas reúnen avisos, mediciones y próximas consultas para retomar la atención desde un solo lugar.",
+		image: '/proyectos/nutria-portada.webp',
+		alt: 'Portada de NutriA con vistas de la aplicación para profesionales y pacientes',
+		caption: "Portada de NutriA. Presenta la plataforma web y Android, el expediente digital, la agenda, el progreso y los hábitos.",
 		href: 'https://nutri-a-six.vercel.app/',
 		photos: [
+			{ image: '/nutria.webp', alt: 'Panel de pacientes de NutriA con datos anonimizados', caption: "Panel de pacientes. Las fichas reúnen avisos, mediciones y próximas consultas para retomar la atención desde un solo lugar." },
 			{ image: '/proyectos/nutria-resumen.webp', alt: 'Resumen de la clínica con indicadores ocultos', caption: "Resumen de la clínica. El tablero organiza los indicadores de pacientes y los gráficos de seguimiento." },
 			{ image: '/proyectos/nutria-mediciones.webp', alt: 'Comparación de mediciones con valores ocultos', caption: "Mediciones. La tabla compara registros por fecha y permite seleccionar un indicador para revisar su evolución." },
 			{ image: '/proyectos/nutria-calculo.webp', alt: 'Herramienta de cálculo nutricional con resultados ocultos', caption: "Cálculo nutricional. El profesional puede ajustar los parámetros y revisar las estimaciones de energía y macronutrientes antes de guardar un borrador." },
