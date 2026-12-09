@@ -1,0 +1,5 @@
+:HL["/el-paso-ranch/_next/static/chunks/15kojjfjwany4.css","style"]
+:HL["/el-paso-ranch/_next/static/chunks/01f1-xy9r5ict.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"propuesta","h":96,"c":"$Q2"}]]
+0:{"b":"jUVVnBULUmjKQrzoKHLAl","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
