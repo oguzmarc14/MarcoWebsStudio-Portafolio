@@ -44,6 +44,21 @@ interface PortfolioProject {
 
 export const projectItems: PortfolioProject[] = [
 	{
+		id: 'el-paso-ranch',
+		title: 'El Paso Ranch',
+		status: 'En creación',
+		description: 'Tienda vaquera en desarrollo para El Paso Ranch. La demo muestra el diseño de la portada y permite explorar el catálogo, filtrar por colección y talla, y probar la bolsa con productos de ejemplo.',
+		image: '/proyectos/el-paso-ranch-portada.webp',
+		alt: 'Portada de El Paso Ranch con letrero de madera y jinete al atardecer',
+		caption: 'Portada. El letrero de El Paso Ranch inspira la identidad de la tienda. Desde aquí se abre el catálogo.',
+		href: 'https://avancia-mx.vercel.app/el-paso-ranch/',
+		photos: [
+			{ image: '/proyectos/el-paso-ranch-catalogo.webp', alt: 'Catálogo vaquero con colecciones Hombre y Mujer y filtros a la izquierda', caption: 'Catálogo de demostración con colecciones, filtros por categoría y talla, y tarjetas con precios de ejemplo.' },
+			{ image: '/proyectos/el-paso-ranch-detalle.webp', alt: 'Ficha de Botas Sierra con selector de talla y cantidad', caption: 'Ficha de producto. El comprador elige la talla y la cantidad antes de agregar la pieza a la bolsa de prueba.' },
+		],
+		badges: ['Comercio electrónico', 'Catálogo', 'Demo'],
+	},
+	{
 		id: 'nutria',
 		title: 'NutriA',
 		description: 'NutriA reúne el expediente clínico, las mediciones, los planes alimenticios y las citas en un mismo espacio de trabajo. Desde el panel de pacientes, el equipo puede consultar los avisos pendientes, revisar el seguimiento y continuar la atención de cada persona.',
@@ -151,10 +166,10 @@ export const projectItems: PortfolioProject[] = [
 	{
 		"id": "farohue",
 		"title": "FAROHUE — Joyería",
-		"description": "Tienda online de joyería diseñada para presentar sus colecciones y facilitar la consulta de productos desde el celular. Conoce la experiencia de compra visitando el sitio.",
+		"description": "Tienda en línea de joyería con catálogo y promociones destacadas. La barra de cupones, justo debajo del menú, muestra el descuento y su código, con un acceso directo para usarlo durante la compra.",
 		"image": "/proyectos/farohue-portada.webp",
-		"alt": "Portada de FAROHUE con una fotografía de joyería dorada y promociones destacadas",
-		"caption": "Portada. Presenta la joyería de FAROHUE, da acceso al catálogo y muestra las piezas en promoción.",
+		"alt": "Portada de FAROHUE con la barra de cupones debajo del menú, joyería dorada y promociones destacadas",
+		"caption": "Portada. La barra superior muestra el cupón NAVIDAD con 10 % extra y el botón «Usar cupón». Debajo se ven el acceso al catálogo y las promociones destacadas.",
 		"href": "https://joyeria-farohue.vercel.app/",
 		"photos": [
 			{ image: '/proyectos/farohue-catalogo.webp', alt: 'Catálogo de relojes, aretes y collares de FAROHUE con filtros al costado', caption: 'Catálogo. Los filtros ayudan a encontrar una pieza y las tarjetas muestran su fotografía, precio y descripción.' },

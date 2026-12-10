@@ -1,7 +1,7 @@
 ---
 import { projectItems } from '../../data/landing';
 
-const projects = [projectItems[1], projectItems[0], ...projectItems.slice(2)];
+const projects = [projectItems[0], projectItems[2], projectItems[1], ...projectItems.slice(3)];
 const projectAddress = (href: string) => {
   const url = new URL(href);
   return url.host + (url.pathname === '/' ? '' : url.pathname);
@@ -21,11 +21,12 @@ const projectAddress = (href: string) => {
               : <span>Vista previa</span>}
           </div>
           <div class="project-copy">
+            {project.status && <p class="project-status">{project.status}</p>}
             <h3>{project.title}</h3>
             <p>{project.description}</p>
             {project.href
-              ? <a class="project-link" href={project.href} target="_blank" rel="noopener noreferrer">Ver proyecto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-              : <span class="project-status">{project.status}</span>}
+              ? <a class="project-link" href={project.href} target="_blank" rel="noopener noreferrer">{project.status ? "Ver demo" : "Ver proyecto"} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              : null}
           </div>
           <div class="project-gallery" data-project-gallery role="group" aria-label={`Fotos de ${project.title}`}>
             <div class="project-media" id={`project-photos-${index}`} aria-live="polite">
@@ -95,7 +96,7 @@ const projectAddress = (href: string) => {
   .project-copy p { margin-top: 1rem; color: #495b75; max-width: 45ch; line-height: 1.6; }
   .project-link, .project-status { display: inline-flex; align-items: center; gap: .6rem; color: #0754d1; font-weight: 700; margin-top: 1.25rem; }
   .project-link:hover { text-decoration: underline; text-underline-offset: .25rem; }
-  .project-status { color: #974202; }
+  .project-copy .project-status { margin: 0 0 .55rem; padding: .18rem .55rem; border-radius: 999px; background: #fff1da; color: #843e05; font-size: .78rem; }
   .project-gallery { min-width: 0; }
   .project-media img[hidden] { display: none; }
   .gallery-caption { margin: 0 auto 1rem; padding-inline: 1.25rem; max-width: 70ch; color: #495b75; text-align: center; font-size: .9rem; line-height: 1.55; }
