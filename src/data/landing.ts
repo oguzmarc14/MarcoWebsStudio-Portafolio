@@ -95,6 +95,22 @@ export const projectItems: PortfolioProject[] = [
 		badges: ['Inmobiliaria', 'Ventas', 'Responsive'],
 	},
 	{
+		id: 'mueblera-encarnacion',
+		title: 'Mueblera Encarnación',
+		status: 'En creación',
+		description: 'Catálogo interactivo de muebles y decoración. Los visitantes pueden recorrer una sala en 3D, girar cada pieza y probar distintos acabados.',
+		image: '/proyectos/mueblera-inicio.webp',
+		alt: 'Portada de Mueblera Encarnación con asientos, salas, iluminación y arte',
+		caption: 'Inicio. Cada ambiente abre una categoría del catálogo.',
+		href: '',
+		photos: [
+			{ image: '/proyectos/mueblera-sala.webp', alt: 'Sala virtual con seis piezas numeradas', caption: 'Recorrido 3D. Los marcadores permiten seleccionar y mover los muebles dentro de la sala.' },
+			{ image: '/proyectos/mueblera-pieza.webp', alt: 'Sillón mostaza en el visor 3D con selector de acabados', caption: 'Detalle en 3D. El sillón se puede girar para ver sus proporciones y comparar colores.' },
+			{ image: '/proyectos/mueblera-catalogo.webp', alt: 'Catálogo de sillones y lámparas con filtros de categoría y forma de pago', caption: 'Catálogo. Los filtros ayudan a encontrar piezas por categoría y consultar las formas de pago.' },
+		],
+		badges: ['Muebles', 'Catálogo 3D', 'Comercio electrónico'],
+	},
+	{
 		id: 'nutriologa-alondra',
 		title: 'Nutrióloga Alondra',
 		description: 'Sitio profesional para la nutrióloga Alondra Aldana. Presenta su consulta y su enfoque de atención en Encarnación de Díaz, Jalisco, con una vía directa para que las personas puedan solicitar una cita desde el celular.',
